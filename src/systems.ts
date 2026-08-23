@@ -6,10 +6,14 @@ import { FriendOMeter } from './friendOMeter'
 import { Environment } from './environment'
 import { WardrobeManager } from './wardrobeManager'
 import { ConfettiManager } from './confetti'
+import { NavMeshManager } from './navMesh'
+import { ShopManager } from './shopManager'
+import { ObjectPool } from './objectPool'
 
 
 let totalTime = 0
 let lastTeleportTime = 0
+let trailTimer = 0
 
 /**
  * Main game state machine update tick
@@ -51,18 +55,22 @@ export function gameLoopSystem(dt: number) {
       }
     }
 
-    // 3. Smooth Companion Follower (Walks alongside the player with chosen character skin)
+    // 3. Smart NavMesh Companion Follower (Uses Waypoint Pathfinding around obstacles)
     if (WardrobeManager.playerCompanionEntity) {
       const compTransform = Transform.getMutableOrNull(WardrobeManager.playerCompanionEntity)
       if (compTransform) {
-        const targetX = pos.x + Math.sin(totalTime * 1.5) * 0.4 - 1.2
-        const targetZ = pos.z + Math.cos(totalTime * 1.5) * 0.4 - 1.2
-        const targetY = Math.max(0.1, pos.y)
+        const path = NavMeshManager.findPath(compTransform.position, pos)
+        const nextWaypoint = path.length > 1 ? path[0] : pos
 
-        // Smooth Lerp movement
-        compTransform.position.x += (targetX - compTransform.position.x) * Math.min(1.0, dt * 3.5)
-        compTransform.position.y += (targetY - compTransform.position.y) * Math.min(1.0, dt * 5.0)
-        compTransform.position.z += (targetZ - compTransform.position.z) * Math.min(1.0, dt * 3.5)
+        const targetX = nextWaypoint.x + Math.sin(totalTime * 1.5) * 0.3 - 0.8
+        const targetZ = nextWaypoint.z + Math.cos(totalTime * 1.5) * 0.3 - 0.8
+        const targetY = Math.max(0.1, nextWaypoint.y)
+
+        // Smooth NavMesh Lerp movement
+        const speed = ShopManager.speedBoostTimer > 0 ? 5.5 : 4.0
+        compTransform.position.x += (targetX - compTransform.position.x) * Math.min(1.0, dt * speed)
+        compTransform.position.y += (targetY - compTransform.position.y) * Math.min(1.0, dt * 6.0)
+        compTransform.position.z += (targetZ - compTransform.position.z) * Math.min(1.0, dt * speed)
 
         // Face the player
         const dx = pos.x - compTransform.position.x
@@ -71,12 +79,31 @@ export function gameLoopSystem(dt: number) {
         compTransform.rotation = Quaternion.fromEulerDegrees(0, angle, 0)
       }
     }
+
+    // 4. Rainbow Footstep Trail Particles (when unlocked in Shop)
+    if (ShopManager.hasRainbowTrail) {
+      trailTimer += dt
+      if (trailTimer > 0.18) {
+        trailTimer = 0
+        const rainbowColors = ['#ff007f', '#00f0ff', '#ffe600', '#00ff88', '#b333ff']
+        const chosenColor = rainbowColors[Math.floor(Math.random() * rainbowColors.length)]
+        ObjectPool.spawn(
+          Vector3.create(pos.x, pos.y + 0.05, pos.z),
+          Vector3.create((Math.random() - 0.5) * 0.4, 0.2, (Math.random() - 0.5) * 0.4),
+          chosenColor,
+          0.8
+        )
+      }
+    }
+
+    // 5. Update Shop Power-ups (Neon Crown & Timers)
+    ShopManager.update(dt, pos)
   }
 }
 
 
 /**
- * Visual effects animation system (floating heart pulse, disco equalizer, photo flash fade)
+ * Visual effects animation system (floating heart pulse, disco equalizer, photo flash fade, ObjectPool)
  */
 export function visualAnimationSystem(dt: number) {
   totalTime += dt
@@ -124,6 +151,8 @@ export function visualAnimationSystem(dt: number) {
     }
   }
 
-  // 5. Update Confetti Particle Simulation
+  // 5. Update Confetti Particle Simulation & ObjectPool
   ConfettiManager.update(dt)
+  ObjectPool.update(dt)
 }
+

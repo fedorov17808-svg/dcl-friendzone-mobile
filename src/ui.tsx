@@ -6,6 +6,7 @@ import { HotPotatoGame } from './hotPotatoGame'
 import { AudioManager } from './audio'
 import { Web3Manager } from './web3Manager'
 import { WardrobeManager, CHARACTER_PRESETS } from './wardrobeManager'
+import { ShopManager } from './shopManager'
 import { HapticManager } from './haptics'
 
 
@@ -28,7 +29,7 @@ const uiComponent = () => (
     <UiEntity
       uiTransform={{
         width: '96%',
-        maxWidth: 780,
+        maxWidth: 820,
         flexDirection: 'column',
         alignItems: 'center',
         padding: 12,
@@ -36,7 +37,7 @@ const uiComponent = () => (
       }}
       uiBackground={{ color: Color4.create(0.08, 0.05, 0.18, 0.94) }}
     >
-      {/* Upper Status Row: Score, Stars, Lives, Web3 Profile */}
+      {/* Upper Status Row: Score, Stars, Lives, Web3 Profile, Shop */}
       <UiEntity
         uiTransform={{
           width: '100%',
@@ -51,13 +52,13 @@ const uiComponent = () => (
             value={`🏆 ${GameManager.score} PTS`}
             fontSize={18}
             color={Color4.fromHexString('#ffe600')}
-            uiTransform={{ margin: { right: 14 } }}
+            uiTransform={{ margin: { right: 12 } }}
           />
           <Label
             value={`⭐ ${GameManager.stars}`}
             fontSize={18}
             color={Color4.fromHexString('#00f0ff')}
-            uiTransform={{ margin: { right: 14 } }}
+            uiTransform={{ margin: { right: 12 } }}
           />
           <Label
             value={`❤️ ${'❤️'.repeat(GameManager.lives)}`}
@@ -71,13 +72,13 @@ const uiComponent = () => (
             value={`👥 ${GameManager.onlinePlayerCount} Live`}
             fontSize={15}
             color={Color4.fromHexString('#00ff88')}
-            uiTransform={{ margin: { right: 10 } }}
+            uiTransform={{ margin: { right: 8 } }}
           />
           <Button
             uiTransform={{
-              width: 85,
+              width: 82,
               height: 34,
-              margin: { right: 8 },
+              margin: { right: 6 },
               borderRadius: 8
             }}
             value={AudioManager.isMusicPlaying ? '🎵 ON' : '🔇 OFF'}
@@ -91,18 +92,39 @@ const uiComponent = () => (
           />
           <Button
             uiTransform={{
-              width: 120,
+              width: 82,
+              height: 34,
+              margin: { right: 6 },
+              borderRadius: 8
+            }}
+            value='🛍️ Shop'
+            variant='primary'
+            fontSize={13}
+            onMouseDown={() => {
+              HapticManager.tap()
+              ShopManager.isShopOpen = !ShopManager.isShopOpen
+              GameManager.isHelpModalOpen = false
+              GameManager.isLeaderboardOpen = false
+              GameManager.isProfileModalOpen = false
+              WardrobeManager.isWardrobeOpen = false
+              AudioManager.playClick()
+            }}
+          />
+          <Button
+            uiTransform={{
+              width: 110,
               height: 34,
               borderRadius: 8
             }}
             value={Web3Manager.getShortAddress()}
             variant='secondary'
-            fontSize={13}
+            fontSize={12}
             onMouseDown={() => {
               HapticManager.tap()
               GameManager.isProfileModalOpen = !GameManager.isProfileModalOpen
               GameManager.isHelpModalOpen = false
               GameManager.isLeaderboardOpen = false
+              ShopManager.isShopOpen = false
               AudioManager.playClick()
             }}
           />
@@ -110,7 +132,7 @@ const uiComponent = () => (
             uiTransform={{
               width: 36,
               height: 34,
-              margin: { left: 8 },
+              margin: { left: 6 },
               borderRadius: 8
             }}
             value='❓'
@@ -121,12 +143,51 @@ const uiComponent = () => (
               GameManager.isHelpModalOpen = !GameManager.isHelpModalOpen
               GameManager.isLeaderboardOpen = false
               GameManager.isProfileModalOpen = false
+              ShopManager.isShopOpen = false
               AudioManager.playClick()
             }}
           />
         </UiEntity>
 
       </UiEntity>
+
+      {/* Active Buffs Row */}
+      {(ShopManager.speedBoostTimer > 0 || ShopManager.hasRainbowTrail || ShopManager.hasNeonCrown) && (
+        <UiEntity
+          uiTransform={{
+            width: '100%',
+            flexDirection: 'row',
+            justifyContent: 'center',
+            alignItems: 'center',
+            margin: { top: 6 },
+            padding: { top: 4, bottom: 4 }
+          }}
+        >
+          {ShopManager.speedBoostTimer > 0 && (
+            <Label
+              value={`⚡ SPEED BOOST (${Math.ceil(ShopManager.speedBoostTimer)}s)`}
+              fontSize={13}
+              color={Color4.fromHexString('#ffe600')}
+              uiTransform={{ margin: { right: 12 } }}
+            />
+          )}
+          {ShopManager.hasRainbowTrail && (
+            <Label
+              value='🌈 RAINBOW TRAIL'
+              fontSize={13}
+              color={Color4.fromHexString('#00ffcc')}
+              uiTransform={{ margin: { right: 12 } }}
+            />
+          )}
+          {ShopManager.hasNeonCrown && (
+            <Label
+              value='👑 HOLO CROWN'
+              fontSize={13}
+              color={Color4.fromHexString('#ff00cc')}
+            />
+          )}
+        </UiEntity>
+      )}
 
       {/* Main Banner / Synchronized Instruction Box */}
       <UiEntity
@@ -180,6 +241,7 @@ const uiComponent = () => (
     {GameManager.isLeaderboardOpen && renderLeaderboardModal()}
     {GameManager.isProfileModalOpen && renderProfileModal()}
     {WardrobeManager.isWardrobeOpen && renderWardrobeModal()}
+    {ShopManager.isShopOpen && renderShopModal()}
     {GameManager.isGameOverModalOpen && renderGameOverModal()}
 
 
@@ -799,5 +861,118 @@ function renderGameOverModal() {
     </UiEntity>
   )
 }
+
+function renderShopModal() {
+  return (
+    <UiEntity
+      uiTransform={{
+        width: 520,
+        flexDirection: 'column',
+        alignItems: 'center',
+        padding: 22,
+        borderRadius: 18
+      }}
+      uiBackground={{ color: Color4.create(0.08, 0.04, 0.16, 0.98) }}
+    >
+      <Label
+        value='🛍️ CYBER STAR SHOP 🛍️'
+        fontSize={24}
+        color={Color4.fromHexString('#00f0ff')}
+      />
+      <Label
+        value={`Your Balance: ⭐ ${GameManager.stars} STARS`}
+        fontSize={16}
+        color={Color4.fromHexString('#ffe600')}
+        uiTransform={{ margin: { top: 4, bottom: 12 } }}
+      />
+
+      {ShopManager.items.map(item => {
+        const canAfford = GameManager.stars >= item.cost
+        const isEquipped = (item.id === 'speed_boost' && ShopManager.speedBoostTimer > 0) ||
+                           (item.id === 'rainbow_trail' && ShopManager.hasRainbowTrail) ||
+                           (item.id === 'neon_crown' && ShopManager.hasNeonCrown)
+
+        return (
+          <UiEntity
+            key={item.id}
+            uiTransform={{
+              width: '100%',
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              padding: 10,
+              margin: { bottom: 8 },
+              borderRadius: 10
+            }}
+            uiBackground={{
+              color: isEquipped
+                ? Color4.create(0.12, 0.28, 0.22, 0.85)
+                : Color4.create(0.14, 0.08, 0.26, 0.85)
+            }}
+          >
+            <UiEntity uiTransform={{ flexDirection: 'column', maxWidth: 300 }}>
+              <Label
+                value={`${item.emoji} ${item.name} (${item.cost} ⭐)`}
+                fontSize={15}
+                color={isEquipped ? Color4.fromHexString('#00ffcc') : Color4.fromHexString('#ffffff')}
+              />
+              <Label
+                value={item.description}
+                fontSize={12}
+                color={Color4.fromHexString('#94a3b8')}
+              />
+            </UiEntity>
+
+            <Button
+              uiTransform={{
+                width: 125,
+                height: 38,
+                borderRadius: 8
+              }}
+              value={isEquipped ? '✅ Active' : canAfford ? `Buy (${item.cost} ⭐)` : '❌ Need ⭐'}
+              variant={isEquipped ? 'primary' : canAfford ? 'primary' : 'secondary'}
+              fontSize={12}
+              onMouseDown={() => {
+                if (item.id === 'extra_life') {
+                  if (GameManager.lives < 5 && canAfford) {
+                    ShopManager.buyItem(item.id, GameManager.stars, (newStars, msg) => {
+                      GameManager.stars = newStars
+                      GameManager.lives = Math.min(5, GameManager.lives + 1)
+                      GameManager.showToast(msg)
+                    })
+                  } else if (GameManager.lives >= 5) {
+                    GameManager.showToast('❤️ LIVES ALREADY AT MAXIMUM (5/5)!')
+                  }
+                } else {
+                  ShopManager.buyItem(item.id, GameManager.stars, (newStars, msg) => {
+                    GameManager.stars = newStars
+                    GameManager.showToast(msg)
+                  })
+                }
+              }}
+            />
+          </UiEntity>
+        )
+      })}
+
+      <Button
+        uiTransform={{
+          width: 160,
+          height: 44,
+          margin: { top: 10 },
+          borderRadius: 10
+        }}
+        value='Close'
+        variant='secondary'
+        fontSize={15}
+        onMouseDown={() => {
+          ShopManager.isShopOpen = false
+          AudioManager.playClick()
+        }}
+      />
+    </UiEntity>
+  )
+}
+
 
 
