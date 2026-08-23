@@ -34,12 +34,13 @@ export class ColorPanicGame {
   }
 
   private static createGrid() {
-    // 4x4 Grid = 16 Tiles
-    const gridSize = 4
-    const tileSize = this.TILE_SIZE
-    const gap = 0.3
-    const originX = 16 - ((gridSize * (tileSize + gap) - gap) / 2) + tileSize / 2
-    const originZ = 17 - ((gridSize * (tileSize + gap) - gap) / 2) + tileSize / 2
+    // 6x6 Grid = 36 Massive Neon Tiles
+    const gridSize = 6
+    const tileSize = 2.8
+    const gap = 0.35
+    const totalSpan = gridSize * tileSize + (gridSize - 1) * gap // ~18.55m
+    const originX = 16 - (totalSpan / 2) + tileSize / 2
+    const originZ = 19.5 - (totalSpan / 2) + tileSize / 2
     const heightY = this.ARENA_HEIGHT
 
     this.tiles = []
@@ -95,7 +96,7 @@ export class ColorPanicGame {
 
         Transform.createOrReplace(tile.entity, {
           position: tile.originalPos,
-          scale: Vector3.create(this.TILE_SIZE, this.TILE_HEIGHT, this.TILE_SIZE)
+          scale: Vector3.create(2.8, this.TILE_HEIGHT, 2.8)
         })
         MeshCollider.setBox(tile.entity)
         Material.setPbrMaterial(tile.entity, {
@@ -166,7 +167,7 @@ export class ColorPanicGame {
       tile.isDropped = false
       Transform.createOrReplace(tile.entity, {
         position: tile.originalPos,
-        scale: Vector3.create(this.TILE_SIZE, this.TILE_HEIGHT, this.TILE_SIZE)
+        scale: Vector3.create(2.8, this.TILE_HEIGHT, 2.8)
       })
       MeshCollider.setBox(tile.entity)
       Material.setPbrMaterial(tile.entity, {
@@ -180,7 +181,7 @@ export class ColorPanicGame {
   }
 
   public static isPlayerInArena(playerPos: Vector3): boolean {
-    return playerPos.x >= 7.5 && playerPos.x <= 24.5 && playerPos.z >= 9.5 && playerPos.z <= 24.5
+    return playerPos.x >= 5.5 && playerPos.x <= 26.5 && playerPos.z >= 9.0 && playerPos.z <= 30.0
   }
 
   public static isPlayerOnSafeTile(playerPos: Vector3): boolean {
@@ -191,7 +192,7 @@ export class ColorPanicGame {
       if (!tile.isDropped) {
         const dx = Math.abs(playerPos.x - tile.originalPos.x)
         const dz = Math.abs(playerPos.z - tile.originalPos.z)
-        if (dx <= 1.4 && dz <= 1.4) {
+        if (dx <= 1.5 && dz <= 1.5) {
           return true
         }
       }

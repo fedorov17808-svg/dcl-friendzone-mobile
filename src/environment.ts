@@ -134,11 +134,11 @@ export class Environment {
   }
 
   private static createArenaStructure() {
-    // Bounce Pit Base
+    // Grand Bounce Pit Base (20x20m underneath the 6x6 Arena)
     const pitFloor = engine.addEntity()
     Transform.create(pitFloor, {
-      position: Vector3.create(16, 0.1, 17),
-      scale: Vector3.create(14, 0.4, 14)
+      position: Vector3.create(16, 0.1, 19.5),
+      scale: Vector3.create(20, 0.4, 20)
     })
     MeshRenderer.setBox(pitFloor)
     MeshCollider.setBox(pitFloor)
@@ -150,11 +150,11 @@ export class Environment {
       roughness: 0.4
     })
 
-    // Neon Bounce Trampoline (Jump-Pad) at center of the pit
+    // Neon Bounce Super-Trampoline (Jump-Pad) at center of the pit
     const jumpPad = engine.addEntity()
     Transform.create(jumpPad, {
-      position: Vector3.create(16, 0.32, 17),
-      scale: Vector3.create(4.5, 0.15, 4.5)
+      position: Vector3.create(16, 0.32, 19.5),
+      scale: Vector3.create(5.5, 0.15, 5.5)
     })
     MeshRenderer.setBox(jumpPad)
     MeshCollider.setBox(jumpPad)
@@ -177,8 +177,8 @@ export class Environment {
       () => {
         try {
           movePlayerTo({
-            newRelativePosition: Vector3.create(16, 1.8, 9.5),
-            cameraTarget: Vector3.create(16, 2.0, 17.0)
+            newRelativePosition: Vector3.create(16, 1.8, 9.2),
+            cameraTarget: Vector3.create(16, 2.0, 19.5)
           })
         } catch (_) {}
         AudioManager.playRoundStart()
@@ -186,20 +186,19 @@ export class Environment {
       }
     )
 
-
-    // Arena 4 Corner Cyber Pillars
+    // Arena 4 Corner Grand Cyber Pillars
     const pillarPositions = [
-      Vector3.create(9, 3.5, 10),
-      Vector3.create(23, 3.5, 10),
-      Vector3.create(9, 3.5, 24),
-      Vector3.create(23, 3.5, 24)
+      Vector3.create(6, 3.5, 9.8),
+      Vector3.create(26, 3.5, 9.8),
+      Vector3.create(6, 3.5, 29.2),
+      Vector3.create(26, 3.5, 29.2)
     ]
 
     pillarPositions.forEach((pos, idx) => {
       const pillar = engine.addEntity()
       Transform.create(pillar, {
         position: pos,
-        scale: Vector3.create(0.9, 7, 0.9)
+        scale: Vector3.create(1.0, 7.5, 1.0)
       })
       MeshRenderer.setBox(pillar)
       MeshCollider.setBox(pillar)
@@ -212,8 +211,8 @@ export class Environment {
       // Top crystal
       const crystal = engine.addEntity()
       Transform.create(crystal, {
-        position: Vector3.create(pos.x, pos.y + 3.8, pos.z),
-        scale: Vector3.create(0.8, 0.8, 0.8),
+        position: Vector3.create(pos.x, pos.y + 4.0, pos.z),
+        scale: Vector3.create(0.9, 0.9, 0.9),
         rotation: Quaternion.fromEulerDegrees(45, 45, 0)
       })
       MeshRenderer.setBox(crystal)
@@ -224,11 +223,11 @@ export class Environment {
       })
     })
 
-    // Ramp onto the Arena
+    // Wide Entrance Ramp onto the 6x6 Arena
     const ramp = engine.addEntity()
     Transform.create(ramp, {
-      position: Vector3.create(16, 0.8, 9.5),
-      scale: Vector3.create(3.2, 0.4, 2.5),
+      position: Vector3.create(16, 0.8, 9.2),
+      scale: Vector3.create(4.5, 0.3, 2.8),
       rotation: Quaternion.fromEulerDegrees(-16, 0, 0)
     })
     MeshRenderer.setBox(ramp)
@@ -243,11 +242,11 @@ export class Environment {
   }
 
   private static createLoungeArea() {
-    // Solid Lounge Platform Deck
+    // Flush Solid Lounge Platform Deck (0.1m height so no avatar ever clips or sinks)
     const loungeDeck = engine.addEntity()
     Transform.create(loungeDeck, {
-      position: Vector3.create(16, 0.3, 4.5),
-      scale: Vector3.create(18, 0.6, 7)
+      position: Vector3.create(16, 0.05, 4.5),
+      scale: Vector3.create(24, 0.1, 8.5)
     })
     MeshRenderer.setBox(loungeDeck)
     MeshCollider.setBox(loungeDeck)
@@ -311,8 +310,8 @@ export class Environment {
     // Wardrobe Mannequin Display Stage (Lounge Left Podium)
     const wardrobePodium = engine.addEntity()
     Transform.create(wardrobePodium, {
-      position: Vector3.create(8.5, 0.45, 6.2),
-      scale: Vector3.create(2.2, 0.2, 2.2)
+      position: Vector3.create(8.5, 0.15, 6.2),
+      scale: Vector3.create(2.4, 0.3, 2.4)
     })
     MeshRenderer.setCylinder(wardrobePodium)
     MeshCollider.setCylinder(wardrobePodium)
@@ -338,12 +337,10 @@ export class Environment {
       roughness: 0.1
     })
 
-
-
     // Sofas (Dark Purple velvet with interactive seating)
     const sofaPositions = [
-      { pos: Vector3.create(9.5, 0.9, 4), rot: 90 },
-      { pos: Vector3.create(22.5, 0.9, 4), rot: -90 }
+      { pos: Vector3.create(9.5, 0.45, 4), rot: 90 },
+      { pos: Vector3.create(22.5, 0.45, 4), rot: -90 }
     ]
 
     sofaPositions.forEach(s => {
@@ -373,7 +370,7 @@ export class Environment {
         () => {
           try {
             movePlayerTo({
-              newRelativePosition: Vector3.create(s.pos.x, 1.2, s.pos.z)
+              newRelativePosition: Vector3.create(s.pos.x, 0.8, s.pos.z)
             })
           } catch (_) {}
           AudioManager.playCelebration()
@@ -382,11 +379,10 @@ export class Environment {
       )
     })
 
-
     // Bar Counter
     const bar = engine.addEntity()
     Transform.create(bar, {
-      position: Vector3.create(16, 1.0, 2.2),
+      position: Vector3.create(16, 0.6, 2.2),
       scale: Vector3.create(6, 0.8, 1.2)
     })
     MeshRenderer.setBox(bar)
@@ -402,8 +398,8 @@ export class Environment {
   private static createJumbotron() {
     this.arenaScreenEntity = engine.addEntity()
     Transform.create(this.arenaScreenEntity, {
-      position: Vector3.create(16, 8.5, 17),
-      scale: Vector3.create(9, 2.8, 0.3)
+      position: Vector3.create(16, 9.2, 19.5),
+      scale: Vector3.create(11, 3.2, 0.3)
     })
     MeshRenderer.setBox(this.arenaScreenEntity)
     Material.setPbrMaterial(this.arenaScreenEntity, {
@@ -417,11 +413,11 @@ export class Environment {
 
     this.arenaTextEntity = engine.addEntity()
     Transform.create(this.arenaTextEntity, {
-      position: Vector3.create(16, 8.5, 16.8)
+      position: Vector3.create(16, 9.2, 19.3)
     })
     TextShape.create(this.arenaTextEntity, {
       text: 'FRIENDZONE ARENA\nSYNCING MULTIPLAYER...',
-      fontSize: 4.2,
+      fontSize: 4.5,
       textColor: Color4.fromHexString('#00f0ff')
     })
     Billboard.create(this.arenaTextEntity, {
@@ -433,7 +429,7 @@ export class Environment {
     if (this.arenaTextEntity) {
       TextShape.createOrReplace(this.arenaTextEntity, {
         text: text,
-        fontSize: 4.5,
+        fontSize: 4.8,
         textColor: color
       })
     }
@@ -442,8 +438,8 @@ export class Environment {
   private static createPhotobooth() {
     const photoStage = engine.addEntity()
     Transform.create(photoStage, {
-      position: Vector3.create(27, 0.3, 16),
-      scale: Vector3.create(4.5, 0.6, 4.5)
+      position: Vector3.create(27, 0.1, 16),
+      scale: Vector3.create(4.5, 0.2, 4.5)
     })
     MeshRenderer.setBox(photoStage)
     MeshCollider.setBox(photoStage)
@@ -455,7 +451,7 @@ export class Environment {
 
     const frame = engine.addEntity()
     Transform.create(frame, {
-      position: Vector3.create(27, 2.6, 17.8),
+      position: Vector3.create(27, 2.3, 17.8),
       scale: Vector3.create(3.4, 3.4, 0.2)
     })
     MeshRenderer.setBox(frame)
@@ -467,7 +463,7 @@ export class Environment {
 
     const frameText = engine.addEntity()
     Transform.create(frameText, {
-      position: Vector3.create(27, 4.5, 17.6)
+      position: Vector3.create(27, 4.2, 17.6)
     })
     TextShape.create(frameText, {
       text: '📸 BESTIES PHOTO-OP 📸',
@@ -481,7 +477,7 @@ export class Environment {
     // Flash Plane
     this.photoFlashEntity = engine.addEntity()
     Transform.create(this.photoFlashEntity, {
-      position: Vector3.create(27, 2.5, 17.2),
+      position: Vector3.create(27, 2.3, 17.2),
       scale: Vector3.create(3.2, 3.2, 0.1)
     })
     MeshRenderer.setPlane(this.photoFlashEntity)
@@ -506,8 +502,8 @@ export class Environment {
   private static createDJBooth() {
     const djStage = engine.addEntity()
     Transform.create(djStage, {
-      position: Vector3.create(5, 0.4, 8),
-      scale: Vector3.create(4, 0.6, 4)
+      position: Vector3.create(5, 0.1, 7.5),
+      scale: Vector3.create(4.5, 0.2, 4.5)
     })
     MeshRenderer.setBox(djStage)
     MeshCollider.setBox(djStage)
@@ -519,7 +515,7 @@ export class Environment {
 
     const djDeck = engine.addEntity()
     Transform.create(djDeck, {
-      position: Vector3.create(5, 1.2, 8),
+      position: Vector3.create(5, 0.85, 7.5),
       scale: Vector3.create(2.2, 0.8, 1.2)
     })
     MeshRenderer.setBox(djDeck)
@@ -531,7 +527,7 @@ export class Environment {
 
     const djText = engine.addEntity()
     Transform.create(djText, {
-      position: Vector3.create(5, 2.2, 8)
+      position: Vector3.create(5, 2.0, 7.5)
     })
     TextShape.create(djText, {
       text: '🎧 DJ META VIBES 🎧',
@@ -548,7 +544,7 @@ export class Environment {
     for (let i = 0; i < 4; i++) {
       const bar = engine.addEntity()
       Transform.create(bar, {
-        position: Vector3.create(3.8 + i * 0.8, 1.8, 6.5),
+        position: Vector3.create(3.8 + i * 0.8, 1.6, 6.2),
         scale: Vector3.create(0.4, 1.2, 0.2)
       })
       MeshRenderer.setBox(bar)

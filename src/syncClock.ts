@@ -57,16 +57,16 @@ export class SyncedGameClock {
     const targetColorIndex = Math.floor(rng() * TILE_COLORS.length)
     const targetColor = TILE_COLORS[targetColorIndex]
 
-    // Generate deterministic 4x4 tile layout (16 tiles) ensuring target color appears at least 3 times
+    // Generate deterministic 6x6 tile layout (36 tiles) ensuring target color appears across all quadrants
     const tileIndices: number[] = []
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 36; i++) {
       tileIndices.push(Math.floor(rng() * TILE_COLORS.length))
     }
-    // Guarantee target color positions
-    const guaranteedPos1 = Math.floor(rng() * 8)
-    const guaranteedPos2 = 8 + Math.floor(rng() * 8)
-    tileIndices[guaranteedPos1] = targetColorIndex
-    tileIndices[guaranteedPos2] = targetColorIndex
+    // Guarantee target color positions across quadrants
+    tileIndices[Math.floor(rng() * 9)] = targetColorIndex
+    tileIndices[9 + Math.floor(rng() * 9)] = targetColorIndex
+    tileIndices[18 + Math.floor(rng() * 9)] = targetColorIndex
+    tileIndices[27 + Math.floor(rng() * 9)] = targetColorIndex
 
     const roundNumber = (epoch % 5) + 1
 

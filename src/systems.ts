@@ -4,6 +4,7 @@ import { movePlayerTo } from '~system/RestrictedActions'
 import { GameManager } from './gameState'
 import { FriendOMeter } from './friendOMeter'
 import { Environment } from './environment'
+import { WardrobeManager } from './wardrobeManager'
 import { ConfettiManager } from './confetti'
 
 
@@ -22,14 +23,14 @@ export function gameLoopSystem(dt: number) {
     const pos = playerTransform.position
     const now = Date.now()
 
-    // 1. Automatic Trampoline Launch in Bounce Pit (Step on Jump Pad)
-    if (pos.y < 0.8 && Math.abs(pos.x - 16) < 2.3 && Math.abs(pos.z - 17) < 2.3) {
+    // 1. Automatic Trampoline Launch in Bounce Pit (Step on Jump Pad at center of 20x20m pit)
+    if (pos.y < 0.8 && Math.abs(pos.x - 16) < 2.8 && Math.abs(pos.z - 19.5) < 2.8) {
       if (now - lastTeleportTime > 1200) {
         lastTeleportTime = now
         try {
           movePlayerTo({
-            newRelativePosition: Vector3.create(16, 1.8, 9.5),
-            cameraTarget: Vector3.create(16, 2.0, 17.0)
+            newRelativePosition: Vector3.create(16, 1.8, 9.2),
+            cameraTarget: Vector3.create(16, 2.0, 19.5)
           })
         } catch (_) {}
       }
@@ -47,6 +48,27 @@ export function gameLoopSystem(dt: number) {
         } catch (e) {
           console.log('Safety rescue: ', e)
         }
+      }
+    }
+
+    // 3. Smooth Companion Follower (Walks alongside the player with chosen character skin)
+    if (WardrobeManager.playerCompanionEntity) {
+      const compTransform = Transform.getMutableOrNull(WardrobeManager.playerCompanionEntity)
+      if (compTransform) {
+        const targetX = pos.x + Math.sin(totalTime * 1.5) * 0.4 - 1.2
+        const targetZ = pos.z + Math.cos(totalTime * 1.5) * 0.4 - 1.2
+        const targetY = Math.max(0.1, pos.y)
+
+        // Smooth Lerp movement
+        compTransform.position.x += (targetX - compTransform.position.x) * Math.min(1.0, dt * 3.5)
+        compTransform.position.y += (targetY - compTransform.position.y) * Math.min(1.0, dt * 5.0)
+        compTransform.position.z += (targetZ - compTransform.position.z) * Math.min(1.0, dt * 3.5)
+
+        // Face the player
+        const dx = pos.x - compTransform.position.x
+        const dz = pos.z - compTransform.position.z
+        const angle = Math.atan2(dx, dz) * (180 / Math.PI)
+        compTransform.rotation = Quaternion.fromEulerDegrees(0, angle, 0)
       }
     }
   }
@@ -98,13 +120,10 @@ export function visualAnimationSystem(dt: number) {
     const holoT = Transform.getMutableOrNull(Environment.floatingHoloEntity)
     if (holoT) {
       holoT.position = Vector3.create(16, 6.2 + Math.sin(totalTime * 2.2) * 0.18, 7.8)
-      holoT.rotation = Quaternion.fromEulerDegrees(45, (totalTime * 60) % 360, (totalTime * 30) % 360)
+      holoT.rotation = Quaternion.fromEulerDegrees(45, (totalTime * 50) % 360, 45)
     }
   }
 
-  // 5. Update 3D Celebration Confetti particles
+  // 5. Update Confetti Particle Simulation
   ConfettiManager.update(dt)
 }
-
-
-

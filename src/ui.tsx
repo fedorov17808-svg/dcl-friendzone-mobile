@@ -655,16 +655,21 @@ function renderWardrobeModal() {
                 : Color4.create(0.1, 0.08, 0.22, 0.85)
             }}
           >
-            <UiEntity uiTransform={{ flexDirection: 'column' }}>
+            <UiEntity uiTransform={{ flexDirection: 'column', maxWidth: 280 }}>
               <Label
                 value={`${preset.avatarEmoji} ${preset.name} (${preset.gender.toUpperCase()})`}
                 fontSize={16}
                 color={isSelected ? Color4.fromHexString('#00ffcc') : Color4.fromHexString('#ffffff')}
               />
               <Label
-                value={preset.title}
+                value={`${preset.title}`}
                 fontSize={13}
                 color={Color4.fromHexString('#94a3b8')}
+              />
+              <Label
+                value={`⭐ Perk: ${preset.perk}`}
+                fontSize={12}
+                color={isSelected ? Color4.fromHexString('#ffe600') : Color4.fromHexString('#38bdf8')}
               />
             </UiEntity>
 
@@ -681,7 +686,7 @@ function renderWardrobeModal() {
                 fontSize={13}
                 onMouseDown={() => {
                   WardrobeManager.selectCharacter(preset.id)
-                  GameManager.showToast(`✨ Character set: ${preset.name}!`)
+                  GameManager.showToast(`✨ Hero: ${preset.name}! Perk: ${preset.perk}`)
                 }}
               />
               <Button
