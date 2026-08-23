@@ -489,11 +489,18 @@ function renderProfileModal() {
         uiTransform={{ margin: { top: 4 } }}
       />
       <Label
+        value={`On-Chain Balance: 💰 ${Web3Manager.profile.onChainBalance}`}
+        fontSize={12}
+        color={Color4.fromHexString('#38bdf8')}
+        uiTransform={{ margin: { top: 4 } }}
+      />
+      <Label
         value={`Signature Proof: ${Web3Manager.getShortSignature()}`}
         fontSize={12}
         color={Web3Manager.profile.signature ? Color4.fromHexString('#00ffcc') : Color4.fromHexString('#94a3b8')}
         uiTransform={{ margin: { top: 4 } }}
       />
+
       <Label
         value={`VIP Status: ${Web3Manager.profile.isVip ? '👑 VIP Verified (Access Granted)' : '⭐ Standard (Sign to Unlock)'}`}
         fontSize={13}

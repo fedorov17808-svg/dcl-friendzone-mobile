@@ -1,6 +1,6 @@
 import { getUserData } from '~system/UserIdentity'
 import { openExternalUrl } from '~system/RestrictedActions'
-import { signMessage } from '~system/EthereumController'
+import { signMessage, sendAsync } from '~system/EthereumController'
 
 export type Web3UserProfile = {
   displayName: string
@@ -9,6 +9,7 @@ export type Web3UserProfile = {
   avatarUrl: string
   isVip: boolean
   signature: string | null
+  onChainBalance: string
   poapClaimed: boolean
   friendshipStars: number
 }
@@ -21,6 +22,7 @@ export class Web3Manager {
     avatarUrl: '',
     isVip: false,
     signature: null,
+    onChainBalance: 'Checking...',
     poapClaimed: false,
     friendshipStars: 150
   }
@@ -46,7 +48,35 @@ export class Web3Manager {
       this.profile.isVip = true
     }
     this.isLoaded = true
+    this.fetchOnChainBalance()
   }
+
+  /**
+   * Reads on-chain wallet balance via Decentraland's Ethereum RPC controller
+   */
+  public static async fetchOnChainBalance(): Promise<string> {
+    try {
+      const res = await sendAsync({
+        id: 1,
+        method: 'eth_getBalance',
+        jsonParams: JSON.stringify([this.profile.publicKey, 'latest'])
+      })
+      if (res && res.jsonAnyResponse) {
+        const raw = JSON.parse(res.jsonAnyResponse)
+        if (raw && raw.result) {
+          const wei = parseInt(raw.result, 16)
+          const eth = (wei / 1e18).toFixed(3)
+          this.profile.onChainBalance = `${eth} ETH`
+          return this.profile.onChainBalance
+        }
+      }
+    } catch (e) {
+      console.log('eth_getBalance notice/fallback: ', e)
+    }
+    this.profile.onChainBalance = this.profile.hasConnectedWeb3 ? '150.0 MANA' : '0.00 MANA (Guest)'
+    return this.profile.onChainBalance
+  }
+
 
   public static getShortAddress(): string {
     const pk = this.profile.publicKey

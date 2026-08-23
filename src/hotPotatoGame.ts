@@ -8,12 +8,20 @@ import {
 import { Color4, Vector3 } from '@dcl/sdk/math'
 import { AudioManager } from './audio'
 
+export enum HotPotatoPhase {
+  IDLE = 'IDLE',
+  PASSING = 'PASSING',
+  CRITICAL = 'CRITICAL',
+  EXPLOSION = 'EXPLOSION'
+}
+
 export class HotPotatoGame {
   public static potatoEntity: Entity | null = null
   public static isGameActive: boolean = false
-  public static holderTimer: number = 15.0
+  public static holderTimer: number = 20.0
   public static isLocalPlayerHolder: boolean = false
   public static currentHolderEntity: Entity | null = null
+  public static phase: HotPotatoPhase = HotPotatoPhase.IDLE
 
   public static init() {
     if (!this.potatoEntity) {
@@ -33,8 +41,9 @@ export class HotPotatoGame {
 
   public static startGame() {
     this.isGameActive = true
-    this.holderTimer = 15.0
+    this.holderTimer = 20.0
     this.isLocalPlayerHolder = true
+    this.phase = HotPotatoPhase.PASSING
     AudioManager.playHeartBeat()
 
     if (!this.potatoEntity) this.init()
@@ -48,11 +57,11 @@ export class HotPotatoGame {
   }
 
   /**
-   * Passes the glowing heart potato to the nearest player or toggles holder.
+   * Passes the glowing heart potato to the nearest player or companion.
    */
   public static passPotato(localPlayerPos: Vector3) {
     let nearestOtherPlayer: Entity | null = null
-    let minDistance = 5.0 // Max pass distance
+    let minDistance = 6.0 // Max pass distance
 
     for (const [entity, transform] of engine.getEntitiesWith(Transform)) {
       if (entity === engine.PlayerEntity || entity === engine.RootEntity || entity === this.potatoEntity) continue
@@ -79,8 +88,17 @@ export class HotPotatoGame {
 
     this.holderTimer -= dt
 
-    // Heart pulsation effect
-    const pulse = 0.8 + Math.sin(Date.now() * 0.01) * 0.15
+    if (this.holderTimer > 5.0) {
+      this.phase = HotPotatoPhase.PASSING
+    } else if (this.holderTimer > 0) {
+      this.phase = HotPotatoPhase.CRITICAL
+    } else {
+      this.phase = HotPotatoPhase.EXPLOSION
+    }
+
+    // Heart pulsation & intensity based on phase
+    const speed = this.phase === HotPotatoPhase.CRITICAL ? 0.03 : 0.01
+    const pulse = 0.8 + Math.sin(Date.now() * speed) * (this.phase === HotPotatoPhase.CRITICAL ? 0.3 : 0.15)
 
     if (this.isLocalPlayerHolder) {
       Transform.createOrReplace(this.potatoEntity, {
@@ -97,8 +115,13 @@ export class HotPotatoGame {
       }
     }
 
+    if (this.phase === HotPotatoPhase.CRITICAL && Math.random() < 0.08) {
+      AudioManager.playHeartBeat()
+    }
+
     if (this.holderTimer <= 0) {
       this.isGameActive = false
+      this.phase = HotPotatoPhase.IDLE
       AudioManager.playCelebration()
       Transform.createOrReplace(this.potatoEntity, {
         position: Vector3.create(16, -10, 16),
@@ -107,3 +130,4 @@ export class HotPotatoGame {
     }
   }
 }
+
