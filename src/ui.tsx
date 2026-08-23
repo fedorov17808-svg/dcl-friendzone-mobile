@@ -106,6 +106,24 @@ const uiComponent = () => (
               AudioManager.playClick()
             }}
           />
+          <Button
+            uiTransform={{
+              width: 32,
+              height: 28,
+              margin: { left: 6 },
+              borderRadius: 6
+            }}
+            value='❓'
+            variant='secondary'
+            fontSize={12}
+            onMouseDown={() => {
+              HapticManager.tap()
+              GameManager.isHelpModalOpen = !GameManager.isHelpModalOpen
+              GameManager.isLeaderboardOpen = false
+              GameManager.isProfileModalOpen = false
+              AudioManager.playClick()
+            }}
+          />
         </UiEntity>
 
       </UiEntity>
@@ -129,7 +147,7 @@ const uiComponent = () => (
       >
         <Label
           value={GameManager.currentBannerText}
-          fontSize={16}
+          fontSize={14}
           color={Color4.fromHexString('#ffffff')}
         />
       </UiEntity>
@@ -169,10 +187,10 @@ const uiComponent = () => (
     <UiEntity
       uiTransform={{
         width: '96%',
-        maxWidth: 760,
+        maxWidth: 420,
         flexDirection: 'column',
         alignItems: 'center',
-        padding: { top: 8, bottom: 8, left: 8, right: 8 },
+        padding: { top: 8, bottom: 8, left: 6, right: 6 },
         borderRadius: 14,
         margin: { bottom: 15 }
       }}
@@ -190,7 +208,7 @@ const uiComponent = () => (
       >
         <Button
           uiTransform={{
-            width: 90,
+            width: 82,
             height: 38,
             margin: { left: 3, right: 3 },
             borderRadius: 8
@@ -205,7 +223,7 @@ const uiComponent = () => (
         />
         <Button
           uiTransform={{
-            width: 90,
+            width: 82,
             height: 38,
             margin: { left: 3, right: 3 },
             borderRadius: 8
@@ -220,7 +238,7 @@ const uiComponent = () => (
         />
         <Button
           uiTransform={{
-            width: 90,
+            width: 82,
             height: 38,
             margin: { left: 3, right: 3 },
             borderRadius: 8
@@ -239,7 +257,7 @@ const uiComponent = () => (
         />
         <Button
           uiTransform={{
-            width: 90,
+            width: 82,
             height: 38,
             margin: { left: 3, right: 3 },
             borderRadius: 8
@@ -252,26 +270,6 @@ const uiComponent = () => (
             GameManager.snapPhoto()
           }}
         />
-        <Button
-          uiTransform={{
-            width: 90,
-            height: 38,
-            margin: { left: 3, right: 3 },
-            borderRadius: 8
-          }}
-          value='📊 Scores'
-          variant='secondary'
-          fontSize={12}
-          onMouseDown={() => {
-            HapticManager.tap()
-            GameManager.isLeaderboardOpen = !GameManager.isLeaderboardOpen
-            GameManager.isHelpModalOpen = false
-            GameManager.isProfileModalOpen = false
-            WardrobeManager.isWardrobeOpen = false
-            AudioManager.playClick()
-          }}
-        />
-
       </UiEntity>
 
       {/* Lower Row: Games & Interactions */}
@@ -285,28 +283,32 @@ const uiComponent = () => (
       >
         <Button
           uiTransform={{
-            width: 100,
+            width: 82,
             height: 38,
             margin: { left: 3, right: 3 },
             borderRadius: 8
           }}
-          value='🧠 Duo Quiz'
+          value='🧠 Quiz'
           variant='secondary'
           fontSize={12}
-          onMouseDown={() => GameManager.startIcebreakerQuiz()}
+          onMouseDown={() => {
+            HapticManager.tap()
+            GameManager.startIcebreakerQuiz()
+          }}
         />
 
         <Button
           uiTransform={{
-            width: 110,
+            width: 82,
             height: 38,
             margin: { left: 3, right: 3 },
             borderRadius: 8
           }}
-          value={FriendOMeter.isHoloBuddyActive ? '🤖 AI Duo ON' : '🤖 AI Duo OFF'}
+          value={FriendOMeter.isHoloBuddyActive ? '🤖 AI ON' : '🤖 AI OFF'}
           variant={FriendOMeter.isHoloBuddyActive ? 'primary' : 'secondary'}
           fontSize={12}
           onMouseDown={() => {
+            HapticManager.tap()
             FriendOMeter.toggleHoloBuddy()
           }}
         />
@@ -314,15 +316,16 @@ const uiComponent = () => (
         {HotPotatoGame.isGameActive ? (
           <Button
             uiTransform={{
-              width: 110,
+              width: 82,
               height: 38,
               margin: { left: 3, right: 3 },
               borderRadius: 8
             }}
-            value='🔥 Pass Heart'
+            value='🔥 Pass'
             variant='primary'
             fontSize={12}
             onMouseDown={() => {
+              HapticManager.tap()
               const pos = GameManager.getPlayerPosition()
               HotPotatoGame.passPotato(pos)
             }}
@@ -330,31 +333,36 @@ const uiComponent = () => (
         ) : (
           <Button
             uiTransform={{
-              width: 100,
+              width: 82,
               height: 38,
               margin: { left: 3, right: 3 },
               borderRadius: 8
             }}
-            value='🥔 Tag Mini'
+            value='🔥 Potato'
             variant='secondary'
             fontSize={12}
-            onMouseDown={() => HotPotatoGame.startGame()}
+            onMouseDown={() => {
+              HapticManager.tap()
+              HotPotatoGame.startGame()
+            }}
+
           />
         )}
 
         <Button
           uiTransform={{
-            width: 80,
+            width: 82,
             height: 38,
             margin: { left: 3, right: 3 },
             borderRadius: 8
           }}
-          value='❓ Rules'
+          value='📊 Rank'
           variant='secondary'
           fontSize={12}
           onMouseDown={() => {
-            GameManager.isHelpModalOpen = !GameManager.isHelpModalOpen
-            GameManager.isLeaderboardOpen = false
+            HapticManager.tap()
+            GameManager.isLeaderboardOpen = !GameManager.isLeaderboardOpen
+            GameManager.isHelpModalOpen = false
             GameManager.isProfileModalOpen = false
             WardrobeManager.isWardrobeOpen = false
             AudioManager.playClick()
