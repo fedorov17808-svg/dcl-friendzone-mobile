@@ -16,6 +16,27 @@ let lastTeleportTime = 0
 let trailTimer = 0
 
 /**
+ * Returns the exact 3D vertical attachment point for avatars based on floor geometry
+ */
+export function getElevationAt(x: number, z: number): number {
+  // 1. Social Lounge Deck (Flush Floor at Y: 0.10m)
+  if (z <= 8.8) {
+    return 0.88
+  }
+  // 2. Ramp onto the Arena (x: 13.5 .. 18.5, z: 8.8 .. 11.5)
+  if (z > 8.8 && z <= 11.5 && x >= 13.5 && x <= 18.5) {
+    const progress = (z - 8.8) / 2.7
+    return 0.88 + progress * 1.40
+  }
+  // 3. 6x6 Elevated Arena Tiles (Floor at Y: 1.50m)
+  if (z > 11.5 && x >= 5.5 && x <= 26.5 && z <= 30.0) {
+    return 2.28
+  }
+  // 4. Default Lounge Floor
+  return 0.88
+}
+
+/**
  * Main game state machine update tick
  */
 export function gameLoopSystem(dt: number) {
@@ -65,13 +86,13 @@ export function gameLoopSystem(dt: number) {
 
         const targetX = nextWaypoint.x + Math.sin(totalTime * 1.5) * 0.3 - 0.8
         const targetZ = nextWaypoint.z + Math.cos(totalTime * 1.5) * 0.3 - 0.8
-        // AvatarShape hip offset (+0.95m above ground floor, aligned with player elevation)
-        const targetY = Math.max(1.05, pos.y - 0.70)
+        // Mathematically exact ground elevation calculation (zero floating, zero sinking)
+        const targetY = getElevationAt(compTransform.position.x, compTransform.position.z)
 
         // Smooth NavMesh Lerp movement
         const speed = ShopManager.speedBoostTimer > 0 ? 5.5 : 4.0
         compTransform.position.x += (targetX - compTransform.position.x) * Math.min(1.0, dt * speed)
-        compTransform.position.y += (targetY - compTransform.position.y) * Math.min(1.0, dt * 6.0)
+        compTransform.position.y += (targetY - compTransform.position.y) * Math.min(1.0, dt * 8.0)
         compTransform.position.z += (targetZ - compTransform.position.z) * Math.min(1.0, dt * speed)
 
         // Face the player
