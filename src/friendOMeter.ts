@@ -113,7 +113,7 @@ export class FriendOMeter {
         this.holoBuddyEntity = engine.addEntity()
       }
       Transform.createOrReplace(this.holoBuddyEntity, {
-        position: Vector3.create(5, 0.85, 14.5),
+        position: Vector3.create(5, 1.15, 14.5),
         scale: Vector3.create(1.0, 1.0, 1.0),
         rotation: Quaternion.fromEulerDegrees(0, 90, 0)
       })

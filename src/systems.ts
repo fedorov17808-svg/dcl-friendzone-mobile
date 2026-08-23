@@ -40,15 +40,16 @@ export function gameLoopSystem(dt: number) {
       }
     }
 
-    // 2. Safety Net for falling below map bounds
-    if (pos.y < -0.5) {
-      if (now - lastTeleportTime > 1500) {
+    // 2. Out-of-Bounds & Safety Net Protection (Rescues player if teleported outside parcel 0,0)
+    if (pos.x < 0.5 || pos.x > 31.5 || pos.z < 0.5 || pos.z > 31.5 || pos.y < -0.5) {
+      if (now - lastTeleportTime > 800) {
         lastTeleportTime = now
         try {
           movePlayerTo({
-            newRelativePosition: Vector3.create(16, 1.5, 4.0),
+            newRelativePosition: Vector3.create(16, 1.2, 5.0),
             cameraTarget: Vector3.create(16, 2.0, 16.0)
           })
+          GameManager.showToast('🛡️ SCENE BOUNDARY GUARD: RETURNED TO ARENA!')
         } catch (e) {
           console.log('Safety rescue: ', e)
         }
@@ -64,7 +65,8 @@ export function gameLoopSystem(dt: number) {
 
         const targetX = nextWaypoint.x + Math.sin(totalTime * 1.5) * 0.3 - 0.8
         const targetZ = nextWaypoint.z + Math.cos(totalTime * 1.5) * 0.3 - 0.8
-        const targetY = Math.max(0.1, nextWaypoint.y)
+        // AvatarShape hip offset (+0.95m above ground floor, aligned with player elevation)
+        const targetY = Math.max(1.05, pos.y - 0.70)
 
         // Smooth NavMesh Lerp movement
         const speed = ShopManager.speedBoostTimer > 0 ? 5.5 : 4.0

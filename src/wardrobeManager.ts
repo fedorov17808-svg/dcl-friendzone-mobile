@@ -126,7 +126,7 @@ export class WardrobeManager {
     if (!this.mannequinEntity) {
       this.mannequinEntity = engine.addEntity()
       Transform.create(this.mannequinEntity, {
-        position: Vector3.create(8.5, 0.95, 6.2),
+        position: Vector3.create(8.5, 1.25, 6.2),
         scale: Vector3.create(1, 1, 1),
         rotation: Quaternion.fromEulerDegrees(0, 135, 0)
       })
@@ -135,7 +135,7 @@ export class WardrobeManager {
       // 3D Billboard Tag over Mannequin
       this.mannequinLabelEntity = engine.addEntity()
       Transform.create(this.mannequinLabelEntity, {
-        position: Vector3.create(8.5, 3.2, 6.2)
+        position: Vector3.create(8.5, 3.4, 6.2)
       })
       TextShape.create(this.mannequinLabelEntity, {
         text: `👗 STYLE DISPLAY: ${this.selectedPreset.name}\n⭐ ${this.selectedPreset.perk}`,

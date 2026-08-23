@@ -236,6 +236,33 @@ const uiComponent = () => (
       </UiEntity>
     )}
 
+    {/* Out-of-Bounds Emergency Return Button */}
+    {(() => {
+      const p = GameManager.getPlayerPosition()
+      const isOOB = p.x < 1.0 || p.x > 31.0 || p.z < 1.0 || p.z > 31.0 || p.y < -0.2
+      if (!isOOB) return null
+      return (
+        <UiEntity
+          uiTransform={{
+            width: 340,
+            height: 50,
+            margin: { top: 10 },
+            borderRadius: 12
+          }}
+        >
+          <Button
+            uiTransform={{ width: '100%', height: '100%', borderRadius: 12 }}
+            value='🚀 RETURN TO SCENE (0,0)'
+            variant='primary'
+            fontSize={15}
+            onMouseDown={() => {
+              GameManager.teleportToLounge()
+            }}
+          />
+        </UiEntity>
+      )
+    })()}
+
     {/* 3. CENTER POPUPS / MODALS */}
     {GameManager.isHelpModalOpen && renderHelpModal()}
     {GameManager.isLeaderboardOpen && renderLeaderboardModal()}
