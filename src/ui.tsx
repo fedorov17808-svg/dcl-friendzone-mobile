@@ -28,13 +28,13 @@ const uiComponent = () => (
     <UiEntity
       uiTransform={{
         width: '96%',
-        maxWidth: 720,
+        maxWidth: 780,
         flexDirection: 'column',
         alignItems: 'center',
-        padding: 8,
-        borderRadius: 12
+        padding: 12,
+        borderRadius: 14
       }}
-      uiBackground={{ color: Color4.create(0.08, 0.05, 0.18, 0.92) }}
+      uiBackground={{ color: Color4.create(0.08, 0.05, 0.18, 0.94) }}
     >
       {/* Upper Status Row: Score, Stars, Lives, Web3 Profile */}
       <UiEntity
@@ -43,25 +43,25 @@ const uiComponent = () => (
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: { left: 6, right: 6 }
+          padding: { left: 8, right: 8 }
         }}
       >
         <UiEntity uiTransform={{ flexDirection: 'row', alignItems: 'center' }}>
           <Label
             value={`🏆 ${GameManager.score} PTS`}
-            fontSize={15}
+            fontSize={18}
             color={Color4.fromHexString('#ffe600')}
-            uiTransform={{ margin: { right: 10 } }}
+            uiTransform={{ margin: { right: 14 } }}
           />
           <Label
             value={`⭐ ${GameManager.stars}`}
-            fontSize={15}
+            fontSize={18}
             color={Color4.fromHexString('#00f0ff')}
-            uiTransform={{ margin: { right: 10 } }}
+            uiTransform={{ margin: { right: 14 } }}
           />
           <Label
             value={`❤️ ${'❤️'.repeat(GameManager.lives)}`}
-            fontSize={15}
+            fontSize={18}
             color={Color4.fromHexString('#ff3366')}
           />
         </UiEntity>
@@ -69,20 +69,20 @@ const uiComponent = () => (
         <UiEntity uiTransform={{ flexDirection: 'row', alignItems: 'center' }}>
           <Label
             value={`👥 ${GameManager.onlinePlayerCount} Live`}
-            fontSize={13}
+            fontSize={15}
             color={Color4.fromHexString('#00ff88')}
-            uiTransform={{ margin: { right: 8 } }}
+            uiTransform={{ margin: { right: 10 } }}
           />
           <Button
             uiTransform={{
-              width: 75,
-              height: 28,
-              margin: { right: 6 },
-              borderRadius: 6
+              width: 85,
+              height: 34,
+              margin: { right: 8 },
+              borderRadius: 8
             }}
             value={AudioManager.isMusicPlaying ? '🎵 ON' : '🔇 OFF'}
             variant={AudioManager.isMusicPlaying ? 'primary' : 'secondary'}
-            fontSize={11}
+            fontSize={13}
             onMouseDown={() => {
               HapticManager.tap()
               const isPlaying = AudioManager.toggleMusic()
@@ -91,13 +91,13 @@ const uiComponent = () => (
           />
           <Button
             uiTransform={{
-              width: 105,
-              height: 28,
-              borderRadius: 6
+              width: 120,
+              height: 34,
+              borderRadius: 8
             }}
             value={Web3Manager.getShortAddress()}
             variant='secondary'
-            fontSize={11}
+            fontSize={13}
             onMouseDown={() => {
               HapticManager.tap()
               GameManager.isProfileModalOpen = !GameManager.isProfileModalOpen
@@ -108,14 +108,14 @@ const uiComponent = () => (
           />
           <Button
             uiTransform={{
-              width: 32,
-              height: 28,
-              margin: { left: 6 },
-              borderRadius: 6
+              width: 36,
+              height: 34,
+              margin: { left: 8 },
+              borderRadius: 8
             }}
             value='❓'
             variant='secondary'
-            fontSize={12}
+            fontSize={15}
             onMouseDown={() => {
               HapticManager.tap()
               GameManager.isHelpModalOpen = !GameManager.isHelpModalOpen
@@ -132,11 +132,11 @@ const uiComponent = () => (
       <UiEntity
         uiTransform={{
           width: '100%',
-          margin: { top: 6 },
-          padding: 8,
+          margin: { top: 8 },
+          padding: 12,
           alignItems: 'center',
           justifyContent: 'center',
-          borderRadius: 8
+          borderRadius: 10
         }}
         uiBackground={{
           color:
@@ -147,7 +147,7 @@ const uiComponent = () => (
       >
         <Label
           value={GameManager.currentBannerText}
-          fontSize={14}
+          fontSize={17}
           color={Color4.fromHexString('#ffffff')}
         />
       </UiEntity>
@@ -158,18 +158,18 @@ const uiComponent = () => (
       <UiEntity
         uiTransform={{
           width: '90%',
-          maxWidth: 500,
-          margin: { top: 6 },
-          padding: { top: 8, bottom: 8, left: 16, right: 16 },
+          maxWidth: 540,
+          margin: { top: 8 },
+          padding: { top: 12, bottom: 12, left: 20, right: 20 },
           alignItems: 'center',
           justifyContent: 'center',
-          borderRadius: 10
+          borderRadius: 12
         }}
-        uiBackground={{ color: Color4.create(0.12, 0.08, 0.28, 0.95) }}
+        uiBackground={{ color: Color4.create(0.12, 0.08, 0.28, 0.96) }}
       >
         <Label
           value={GameManager.toastMessage}
-          fontSize={14}
+          fontSize={16}
           color={Color4.fromHexString('#00ffcc')}
         />
       </UiEntity>
@@ -187,11 +187,11 @@ const uiComponent = () => (
     <UiEntity
       uiTransform={{
         width: '96%',
-        maxWidth: 420,
+        maxWidth: 520,
         flexDirection: 'column',
         alignItems: 'center',
-        padding: { top: 8, bottom: 8, left: 6, right: 6 },
-        borderRadius: 14,
+        padding: { top: 10, bottom: 10, left: 8, right: 8 },
+        borderRadius: 16,
         margin: { bottom: 15 }
       }}
       uiBackground={{ color: Color4.create(0.04, 0.02, 0.12, 0.96) }}
@@ -203,19 +203,19 @@ const uiComponent = () => (
           flexDirection: 'row',
           justifyContent: 'center',
           alignItems: 'center',
-          margin: { bottom: 4 }
+          margin: { bottom: 6 }
         }}
       >
         <Button
           uiTransform={{
-            width: 82,
-            height: 38,
-            margin: { left: 3, right: 3 },
-            borderRadius: 8
+            width: 115,
+            height: 46,
+            margin: { left: 4, right: 4 },
+            borderRadius: 10
           }}
           value='⚡ Arena'
           variant='secondary'
-          fontSize={12}
+          fontSize={15}
           onMouseDown={() => {
             HapticManager.tap()
             GameManager.teleportToArena()
@@ -223,14 +223,14 @@ const uiComponent = () => (
         />
         <Button
           uiTransform={{
-            width: 82,
-            height: 38,
-            margin: { left: 3, right: 3 },
-            borderRadius: 8
+            width: 115,
+            height: 46,
+            margin: { left: 4, right: 4 },
+            borderRadius: 10
           }}
           value='💖 Lounge'
           variant='secondary'
-          fontSize={12}
+          fontSize={15}
           onMouseDown={() => {
             HapticManager.tap()
             GameManager.teleportToLounge()
@@ -238,14 +238,14 @@ const uiComponent = () => (
         />
         <Button
           uiTransform={{
-            width: 82,
-            height: 38,
-            margin: { left: 3, right: 3 },
-            borderRadius: 8
+            width: 115,
+            height: 46,
+            margin: { left: 4, right: 4 },
+            borderRadius: 10
           }}
           value='👗 Style'
           variant='secondary'
-          fontSize={12}
+          fontSize={15}
           onMouseDown={() => {
             HapticManager.tap()
             WardrobeManager.isWardrobeOpen = !WardrobeManager.isWardrobeOpen
@@ -257,14 +257,14 @@ const uiComponent = () => (
         />
         <Button
           uiTransform={{
-            width: 82,
-            height: 38,
-            margin: { left: 3, right: 3 },
-            borderRadius: 8
+            width: 115,
+            height: 46,
+            margin: { left: 4, right: 4 },
+            borderRadius: 10
           }}
           value='📸 Photo'
           variant='secondary'
-          fontSize={12}
+          fontSize={15}
           onMouseDown={() => {
             HapticManager.tap()
             GameManager.snapPhoto()
@@ -283,14 +283,14 @@ const uiComponent = () => (
       >
         <Button
           uiTransform={{
-            width: 82,
-            height: 38,
-            margin: { left: 3, right: 3 },
-            borderRadius: 8
+            width: 115,
+            height: 46,
+            margin: { left: 4, right: 4 },
+            borderRadius: 10
           }}
           value='🧠 Quiz'
           variant='secondary'
-          fontSize={12}
+          fontSize={15}
           onMouseDown={() => {
             HapticManager.tap()
             GameManager.startIcebreakerQuiz()
@@ -299,14 +299,14 @@ const uiComponent = () => (
 
         <Button
           uiTransform={{
-            width: 82,
-            height: 38,
-            margin: { left: 3, right: 3 },
-            borderRadius: 8
+            width: 115,
+            height: 46,
+            margin: { left: 4, right: 4 },
+            borderRadius: 10
           }}
           value={FriendOMeter.isHoloBuddyActive ? '🤖 AI ON' : '🤖 AI OFF'}
           variant={FriendOMeter.isHoloBuddyActive ? 'primary' : 'secondary'}
-          fontSize={12}
+          fontSize={15}
           onMouseDown={() => {
             HapticManager.tap()
             FriendOMeter.toggleHoloBuddy()
@@ -316,14 +316,14 @@ const uiComponent = () => (
         {HotPotatoGame.isGameActive ? (
           <Button
             uiTransform={{
-              width: 82,
-              height: 38,
-              margin: { left: 3, right: 3 },
-              borderRadius: 8
+              width: 115,
+              height: 46,
+              margin: { left: 4, right: 4 },
+              borderRadius: 10
             }}
             value='🔥 Pass'
             variant='primary'
-            fontSize={12}
+            fontSize={15}
             onMouseDown={() => {
               HapticManager.tap()
               const pos = GameManager.getPlayerPosition()
@@ -333,14 +333,14 @@ const uiComponent = () => (
         ) : (
           <Button
             uiTransform={{
-              width: 82,
-              height: 38,
-              margin: { left: 3, right: 3 },
-              borderRadius: 8
+              width: 115,
+              height: 46,
+              margin: { left: 4, right: 4 },
+              borderRadius: 10
             }}
             value='🔥 Potato'
             variant='secondary'
-            fontSize={12}
+            fontSize={15}
             onMouseDown={() => {
               HapticManager.tap()
               HotPotatoGame.startGame()
@@ -351,14 +351,14 @@ const uiComponent = () => (
 
         <Button
           uiTransform={{
-            width: 82,
-            height: 38,
-            margin: { left: 3, right: 3 },
-            borderRadius: 8
+            width: 115,
+            height: 46,
+            margin: { left: 4, right: 4 },
+            borderRadius: 10
           }}
           value='📊 Rank'
           variant='secondary'
-          fontSize={12}
+          fontSize={15}
           onMouseDown={() => {
             HapticManager.tap()
             GameManager.isLeaderboardOpen = !GameManager.isLeaderboardOpen
@@ -379,59 +379,59 @@ function renderHelpModal() {
   return (
     <UiEntity
       uiTransform={{
-        width: 380,
+        width: 520,
         flexDirection: 'column',
         alignItems: 'center',
-        padding: 16,
-        borderRadius: 14
+        padding: 22,
+        borderRadius: 18
       }}
-      uiBackground={{ color: Color4.create(0.06, 0.04, 0.14, 0.96) }}
+      uiBackground={{ color: Color4.create(0.06, 0.04, 0.14, 0.98) }}
     >
       <Label
         value='🎮 FRIENDZONE PARTY ROYALE'
-        fontSize={18}
+        fontSize={24}
         color={Color4.fromHexString('#ff007f')}
       />
       <Label
         value='1. COLOR PANIC (Synced): Watch the Jumbotron for target color. Run to the matching tile before the rest drop into the bounce pit!'
-        fontSize={12}
+        fontSize={15}
         color={Color4.fromHexString('#ffffff')}
+        uiTransform={{ margin: { top: 12 } }}
+      />
+      <Label
+        value='2. FRIEND-O-METER: Step on Pad A while a friend steps on Pad B (or tap [🤖 AI ON] when solo) to scan compatibility and win Stars!'
+        fontSize={15}
+        color={Color4.fromHexString('#00f0ff')}
         uiTransform={{ margin: { top: 8 } }}
       />
       <Label
-        value='2. FRIEND-O-METER: Step on Pad A while a friend steps on Pad B (or tap [🤖 AI Duo] when solo) to scan compatibility and win Stars!'
-        fontSize={12}
-        color={Color4.fromHexString('#00f0ff')}
-        uiTransform={{ margin: { top: 6 } }}
-      />
-      <Label
-        value='3. HOT POTATO: Tap [🥔 Tag Mini] and pass the glowing heart to nearby friends before time runs out!'
-        fontSize={12}
+        value='3. HOT POTATO: Tap [🔥 Potato] and pass the glowing heart to nearby friends before time runs out!'
+        fontSize={15}
         color={Color4.fromHexString('#ffe600')}
-        uiTransform={{ margin: { top: 6 } }}
+        uiTransform={{ margin: { top: 8 } }}
       />
       <Label
         value='4. ICEBREAKER QUIZ: Tap [🧠 Quiz] and run to Option A or B! Match with friends for Sync Bonus Stars!'
-        fontSize={12}
+        fontSize={15}
         color={Color4.fromHexString('#00ff88')}
-        uiTransform={{ margin: { top: 6 } }}
+        uiTransform={{ margin: { top: 8 } }}
       />
       <Label
         value='5. WEB3 LOUNGE & PHOTOBOOTH: Snap selfie photos with [📸 Photo] and claim your official POAP Badge!'
-        fontSize={12}
+        fontSize={15}
         color={Color4.fromHexString('#ff77a8')}
-        uiTransform={{ margin: { top: 6 } }}
+        uiTransform={{ margin: { top: 8 } }}
       />
       <Button
         uiTransform={{
-          width: 120,
-          height: 40,
-          margin: { top: 12 },
-          borderRadius: 8
+          width: 150,
+          height: 46,
+          margin: { top: 16 },
+          borderRadius: 10
         }}
         value='Close'
         variant='primary'
-        fontSize={14}
+        fontSize={16}
         onMouseDown={() => {
           GameManager.isHelpModalOpen = false
           AudioManager.playClick()
@@ -445,17 +445,17 @@ function renderLeaderboardModal() {
   return (
     <UiEntity
       uiTransform={{
-        width: 380,
+        width: 500,
         flexDirection: 'column',
         alignItems: 'center',
-        padding: 16,
-        borderRadius: 14
+        padding: 20,
+        borderRadius: 18
       }}
-      uiBackground={{ color: Color4.create(0.06, 0.04, 0.14, 0.96) }}
+      uiBackground={{ color: Color4.create(0.06, 0.04, 0.14, 0.98) }}
     >
       <Label
         value='🏆 LIVE ARENA LEADERBOARD'
-        fontSize={18}
+        fontSize={24}
         color={Color4.fromHexString('#ffe600')}
       />
       {GameManager.leaderboard.map((entry, index) => (
@@ -466,32 +466,32 @@ function renderLeaderboardModal() {
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
-            padding: { top: 4, bottom: 4 },
-            margin: { top: 4 }
+            padding: { top: 6, bottom: 6 },
+            margin: { top: 6 }
           }}
         >
           <Label
             value={`#${index + 1} ${entry.name} ${entry.isLocal ? ' (YOU)' : ''}`}
-            fontSize={13}
+            fontSize={16}
             color={entry.isLocal ? Color4.fromHexString('#00ff88') : Color4.fromHexString('#ffffff')}
           />
           <Label
             value={`${entry.score} pts (${entry.badge})`}
-            fontSize={13}
+            fontSize={16}
             color={Color4.fromHexString('#00ffcc')}
           />
         </UiEntity>
       ))}
       <Button
         uiTransform={{
-          width: 120,
-          height: 40,
-          margin: { top: 12 },
-          borderRadius: 8
+          width: 150,
+          height: 46,
+          margin: { top: 16 },
+          borderRadius: 10
         }}
         value='Close'
         variant='primary'
-        fontSize={14}
+        fontSize={16}
         onMouseDown={() => {
           GameManager.isLeaderboardOpen = false
           AudioManager.playClick()
@@ -505,76 +505,63 @@ function renderProfileModal() {
   return (
     <UiEntity
       uiTransform={{
-        width: 380,
+        width: 520,
         flexDirection: 'column',
         alignItems: 'center',
-        padding: 16,
-        borderRadius: 14
+        padding: 22,
+        borderRadius: 18
       }}
-      uiBackground={{ color: Color4.create(0.06, 0.04, 0.14, 0.96) }}
+      uiBackground={{ color: Color4.create(0.06, 0.04, 0.14, 0.98) }}
     >
       <Label
-        value='👤 WEB3 DCL PROFILE'
-        fontSize={18}
-        color={Color4.fromHexString('#00f0ff')}
+        value='👑 WEB3 PLAYER PROFILE'
+        fontSize={24}
+        color={Color4.fromHexString('#ff00aa')}
       />
       <Label
-        value={`Avatar: ${Web3Manager.profile.displayName}`}
-        fontSize={14}
+        value={`Player: ${Web3Manager.profile.displayName}`}
+        fontSize={17}
         color={Color4.fromHexString('#ffffff')}
-        uiTransform={{ margin: { top: 8 } }}
+        uiTransform={{ margin: { top: 10 } }}
       />
       <Label
         value={`Wallet: ${Web3Manager.getShortAddress()}`}
-        fontSize={13}
-        color={Color4.fromHexString('#a5b4fc')}
-        uiTransform={{ margin: { top: 4 } }}
+        fontSize={16}
+        color={Color4.fromHexString('#00ffcc')}
+        uiTransform={{ margin: { top: 6 } }}
       />
       <Label
         value={`On-Chain Balance: 💰 ${Web3Manager.profile.onChainBalance}`}
-        fontSize={12}
-        color={Color4.fromHexString('#38bdf8')}
-        uiTransform={{ margin: { top: 4 } }}
-      />
-      <Label
-        value={`Signature Proof: ${Web3Manager.getShortSignature()}`}
-        fontSize={12}
-        color={Web3Manager.profile.signature ? Color4.fromHexString('#00ffcc') : Color4.fromHexString('#94a3b8')}
-        uiTransform={{ margin: { top: 4 } }}
-      />
-
-      <Label
-        value={`VIP Status: ${Web3Manager.profile.isVip ? '👑 VIP Verified (Access Granted)' : '⭐ Standard (Sign to Unlock)'}`}
-        fontSize={13}
+        fontSize={16}
         color={Color4.fromHexString('#ffe600')}
-        uiTransform={{ margin: { top: 4 } }}
+        uiTransform={{ margin: { top: 6 } }}
       />
       <Label
         value={`Friendship Stars: ⭐ ${GameManager.stars}`}
-        fontSize={14}
+        fontSize={17}
         color={Color4.fromHexString('#00ff88')}
-        uiTransform={{ margin: { top: 4 } }}
+        uiTransform={{ margin: { top: 6 } }}
       />
       {Web3Manager.profile.poapClaimed && (
         <Label
           value={`🏆 POAP ID: ${Web3Manager.profile.poapTokenId || 'FP-2026-7842'} (Verified ${Web3Manager.profile.poapTimestamp || 'Today'})`}
-          fontSize={12}
+          fontSize={15}
           color={Color4.fromHexString('#ffe600')}
-          uiTransform={{ margin: { top: 4 } }}
+          uiTransform={{ margin: { top: 6 } }}
         />
       )}
 
-      <UiEntity uiTransform={{ flexDirection: 'row', alignItems: 'center', margin: { top: 10 } }}>
+      <UiEntity uiTransform={{ flexDirection: 'row', alignItems: 'center', margin: { top: 14 } }}>
         <Button
           uiTransform={{
-            width: 140,
-            height: 40,
-            margin: { right: 6 },
-            borderRadius: 8
+            width: 160,
+            height: 46,
+            margin: { right: 10 },
+            borderRadius: 10
           }}
           value={Web3Manager.isSigning ? '⏳ Signing...' : Web3Manager.profile.signature ? '✅ VIP Signed' : '✍️ Sign VIP Pass'}
           variant='primary'
-          fontSize={12}
+          fontSize={14}
           onMouseDown={async () => {
             HapticManager.tap()
             await Web3Manager.signVipPass()
@@ -585,13 +572,13 @@ function renderProfileModal() {
 
         <Button
           uiTransform={{
-            width: 140,
-            height: 40,
-            borderRadius: 8
+            width: 160,
+            height: 46,
+            borderRadius: 10
           }}
           value={Web3Manager.profile.poapClaimed ? '✅ POAP Claimed' : '🎁 Claim POAP'}
           variant={Web3Manager.profile.poapClaimed ? 'secondary' : 'primary'}
-          fontSize={12}
+          fontSize={14}
           onMouseDown={() => {
             HapticManager.tap()
             const tokenId = Web3Manager.claimPoapBadge()
@@ -604,21 +591,20 @@ function renderProfileModal() {
 
       <Button
         uiTransform={{
-          width: 120,
-          height: 38,
-          margin: { top: 12 },
-          borderRadius: 8
+          width: 150,
+          height: 46,
+          margin: { top: 16 },
+          borderRadius: 10
         }}
         value='Close'
         variant='secondary'
-        fontSize={14}
+        fontSize={16}
         onMouseDown={() => {
           GameManager.isProfileModalOpen = false
           AudioManager.playClick()
         }}
       />
     </UiEntity>
-
   )
 }
 
@@ -626,24 +612,24 @@ function renderWardrobeModal() {
   return (
     <UiEntity
       uiTransform={{
-        width: 420,
+        width: 520,
         flexDirection: 'column',
         alignItems: 'center',
-        padding: 16,
-        borderRadius: 14
+        padding: 22,
+        borderRadius: 18
       }}
-      uiBackground={{ color: Color4.create(0.06, 0.04, 0.16, 0.97) }}
+      uiBackground={{ color: Color4.create(0.06, 0.04, 0.16, 0.98) }}
     >
       <Label
         value='👗 AVATAR & CHARACTER SELECTOR'
-        fontSize={18}
+        fontSize={24}
         color={Color4.fromHexString('#ff00cc')}
       />
       <Label
         value='Choose your character style and companion model:'
-        fontSize={12}
+        fontSize={15}
         color={Color4.fromHexString('#a5b4fc')}
-        uiTransform={{ margin: { top: 4, bottom: 8 } }}
+        uiTransform={{ margin: { top: 6, bottom: 12 } }}
       />
 
       {/* Preset List */}
@@ -659,25 +645,25 @@ function renderWardrobeModal() {
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              padding: 6,
-              margin: { top: 3, bottom: 3 },
-              borderRadius: 8
+              padding: 10,
+              margin: { top: 5, bottom: 5 },
+              borderRadius: 10
             }}
             uiBackground={{
               color: isSelected
-                ? Color4.create(0.2, 0.1, 0.4, 0.9)
-                : Color4.create(0.1, 0.08, 0.22, 0.8)
+                ? Color4.create(0.25, 0.12, 0.45, 0.95)
+                : Color4.create(0.1, 0.08, 0.22, 0.85)
             }}
           >
             <UiEntity uiTransform={{ flexDirection: 'column' }}>
               <Label
                 value={`${preset.avatarEmoji} ${preset.name} (${preset.gender.toUpperCase()})`}
-                fontSize={13}
+                fontSize={16}
                 color={isSelected ? Color4.fromHexString('#00ffcc') : Color4.fromHexString('#ffffff')}
               />
               <Label
                 value={preset.title}
-                fontSize={10}
+                fontSize={13}
                 color={Color4.fromHexString('#94a3b8')}
               />
             </UiEntity>
@@ -685,14 +671,14 @@ function renderWardrobeModal() {
             <UiEntity uiTransform={{ flexDirection: 'row', alignItems: 'center' }}>
               <Button
                 uiTransform={{
-                  width: 80,
-                  height: 32,
-                  margin: { right: 4 },
-                  borderRadius: 6
+                  width: 95,
+                  height: 38,
+                  margin: { right: 6 },
+                  borderRadius: 8
                 }}
                 value={isSelected ? '✅ Active' : 'Select'}
                 variant={isSelected ? 'primary' : 'secondary'}
-                fontSize={11}
+                fontSize={13}
                 onMouseDown={() => {
                   WardrobeManager.selectCharacter(preset.id)
                   GameManager.showToast(`✨ Character set: ${preset.name}!`)
@@ -700,13 +686,13 @@ function renderWardrobeModal() {
               />
               <Button
                 uiTransform={{
-                  width: 88,
-                  height: 32,
-                  borderRadius: 6
+                  width: 105,
+                  height: 38,
+                  borderRadius: 8
                 }}
                 value={isCompanion ? '🤖 Duo ✅' : 'Set AI Duo'}
                 variant={isCompanion ? 'primary' : 'secondary'}
-                fontSize={10}
+                fontSize={12}
                 onMouseDown={() => {
                   WardrobeManager.selectCompanion(preset.id)
                   FriendOMeter.refreshHoloBuddy()
@@ -720,14 +706,14 @@ function renderWardrobeModal() {
 
       <Button
         uiTransform={{
-          width: 120,
-          height: 38,
-          margin: { top: 12 },
-          borderRadius: 8
+          width: 150,
+          height: 46,
+          margin: { top: 16 },
+          borderRadius: 10
         }}
         value='Close'
         variant='primary'
-        fontSize={14}
+        fontSize={16}
         onMouseDown={() => {
           WardrobeManager.isWardrobeOpen = false
           AudioManager.playClick()
@@ -741,24 +727,24 @@ function renderGameOverModal() {
   return (
     <UiEntity
       uiTransform={{
-        width: 380,
+        width: 480,
         flexDirection: 'column',
         alignItems: 'center',
-        padding: 18,
-        borderRadius: 16
+        padding: 22,
+        borderRadius: 18
       }}
       uiBackground={{ color: Color4.create(0.12, 0.02, 0.06, 0.98) }}
     >
       <Label
         value='💀 GAME OVER 💀'
-        fontSize={22}
+        fontSize={26}
         color={Color4.fromHexString('#ff0055')}
       />
       <Label
         value='All lives depleted in the Arena!'
-        fontSize={13}
+        fontSize={15}
         color={Color4.fromHexString('#fca5a5')}
-        uiTransform={{ margin: { top: 4, bottom: 10 } }}
+        uiTransform={{ margin: { top: 6, bottom: 12 } }}
       />
 
       <UiEntity
@@ -766,41 +752,41 @@ function renderGameOverModal() {
           width: '100%',
           flexDirection: 'column',
           alignItems: 'center',
-          padding: 10,
-          borderRadius: 10,
-          margin: { bottom: 12 }
+          padding: 14,
+          borderRadius: 12,
+          margin: { bottom: 14 }
         }}
-        uiBackground={{ color: Color4.create(0.2, 0.05, 0.1, 0.8) }}
+        uiBackground={{ color: Color4.create(0.2, 0.05, 0.1, 0.85) }}
       >
         <Label
           value={`Final Score: 🏆 ${GameManager.score} PTS`}
-          fontSize={15}
+          fontSize={18}
           color={Color4.fromHexString('#ffe600')}
-          uiTransform={{ margin: { top: 2 } }}
+          uiTransform={{ margin: { top: 3 } }}
         />
         <Label
           value={`Best Streak: 🔥 ${GameManager.maxStreak}x`}
-          fontSize={14}
+          fontSize={17}
           color={Color4.fromHexString('#00ffcc')}
-          uiTransform={{ margin: { top: 4 } }}
+          uiTransform={{ margin: { top: 6 } }}
         />
         <Label
           value={`Total Stars: ⭐ ${GameManager.stars}`}
-          fontSize={14}
+          fontSize={17}
           color={Color4.fromHexString('#00ff88')}
-          uiTransform={{ margin: { top: 4 } }}
+          uiTransform={{ margin: { top: 6 } }}
         />
       </UiEntity>
 
       <Button
         uiTransform={{
-          width: 220,
-          height: 46,
-          borderRadius: 10
+          width: 250,
+          height: 50,
+          borderRadius: 12
         }}
         value='🔄 Play Again (Respawn 3 ❤️)'
         variant='primary'
-        fontSize={13}
+        fontSize={15}
         onMouseDown={() => {
           GameManager.respawnAndPlayAgain()
         }}
