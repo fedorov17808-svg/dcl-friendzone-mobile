@@ -10,8 +10,10 @@ import { AudioManager } from './audio'
 import { Environment } from './environment'
 import { SyncedGameClock, SyncedGameState, SyncedRoundPhase } from './syncClock'
 import { Web3Manager } from './web3Manager'
+import { WardrobeManager } from './wardrobeManager'
 import { HapticManager } from './haptics'
 import { ConfettiManager } from './confetti'
+
 
 
 
@@ -59,10 +61,12 @@ export class GameManager {
     HotPotatoGame.init()
     IcebreakerGame.init()
     Web3Manager.init()
+    WardrobeManager.init()
 
     this.currentBannerText = 'SYNCED MULTIPLAYER ARENA: ACTIVE'
     this.showToast('🎮 WELCOME TO FRIENDZONE PARTY ROYALE!')
   }
+
 
   public static showToast(message: string, duration: number = 3.5) {
     this.toastMessage = message
@@ -141,7 +145,16 @@ export class GameManager {
     }
   }
 
+  public static maxStreak: number = 0
+  public static isGameOverModalOpen: boolean = false
+
   private static evaluateSurvival(playerPos: Vector3, roundNum: number) {
+    const inArena = ColorPanicGame.isPlayerInArena(playerPos)
+    if (!inArena) {
+      // Player is relaxing in the Lounge or DJ zone — spectating without penalty!
+      return
+    }
+
     const isSafe = ColorPanicGame.isPlayerOnSafeTile(playerPos)
     this.roundSurvived = isSafe
 
@@ -150,6 +163,7 @@ export class GameManager {
       this.score += addedScore
       this.stars += 25
       this.streak += 1
+      if (this.streak > this.maxStreak) this.maxStreak = this.streak
       AudioManager.playSuccess()
       HapticManager.success()
       ConfettiManager.burst(Vector3.create(playerPos.x, playerPos.y + 2, playerPos.z))
@@ -163,7 +177,31 @@ export class GameManager {
       HapticManager.drop()
       this.showToast(`💥 FELL! ${this.lives} ❤️ LIVES REMAINING`)
       Environment.updateJumbotron(`💥 FELL TO BOUNCE PIT!\n${this.lives} LIVES REMAINING`, Color4.fromHexString('#ff3366'))
+
+      if (this.lives <= 0) {
+        this.triggerGameOver()
+      }
     }
+  }
+
+  public static triggerGameOver() {
+    this.isGameOverModalOpen = true
+    this.updateLeaderboardEntry()
+    AudioManager.playDrop()
+    HapticManager.drop()
+    this.showToast('💀 GAME OVER! LIVES DEPLETED — CHECK YOUR SCORE!')
+  }
+
+  public static respawnAndPlayAgain() {
+    this.lives = 3
+    this.score = 0
+    this.streak = 0
+    this.isGameOverModalOpen = false
+    AudioManager.playCelebration()
+    HapticManager.success()
+    ConfettiManager.burst(Vector3.create(16, 3, 4))
+    this.teleportToLounge()
+    this.showToast('❤️ RESPAWNED WITH 3 LIVES! GOOD LUCK!')
   }
 
   public static snapPhoto() {
@@ -175,6 +213,7 @@ export class GameManager {
     this.showToast('📸 PHOTO CAPTURED! +20 FRIENDSHIP STARS! ⭐')
     this.updateLeaderboardEntry()
   }
+
 
 
 

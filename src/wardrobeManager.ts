@@ -1,5 +1,6 @@
 import { engine, Entity, Transform, AvatarShape } from '@dcl/sdk/ecs'
-import { Color3, Vector3 } from '@dcl/sdk/math'
+import { Color3, Quaternion, Vector3 } from '@dcl/sdk/math'
+
 import { AudioManager } from './audio'
 
 export type CharacterPreset = {
@@ -107,11 +108,28 @@ export class WardrobeManager {
   public static selectedPreset: CharacterPreset = CHARACTER_PRESETS[0]
   public static companionPreset: CharacterPreset = CHARACTER_PRESETS[2]
   public static isWardrobeOpen: boolean = false
+  public static mannequinEntity: Entity | null = null
+
+  public static init() {
+    if (!this.mannequinEntity) {
+      this.mannequinEntity = engine.addEntity()
+      Transform.create(this.mannequinEntity, {
+        position: Vector3.create(8.5, 0.6, 6.2),
+        scale: Vector3.create(1, 1, 1),
+        rotation: Quaternion.fromEulerDegrees(0, 135, 0)
+      })
+      this.applyAvatarShape(this.mannequinEntity, this.selectedPreset)
+    }
+  }
 
   public static selectCharacter(presetId: string): CharacterPreset {
     const found = CHARACTER_PRESETS.find(p => p.id === presetId)
     if (found) {
       this.selectedPreset = found
+      if (!this.mannequinEntity) this.init()
+      if (this.mannequinEntity) {
+        this.applyAvatarShape(this.mannequinEntity, found)
+      }
       AudioManager.playSuccess()
     }
     return this.selectedPreset
@@ -139,5 +157,6 @@ export class WardrobeManager {
     })
   }
 }
+
 
 

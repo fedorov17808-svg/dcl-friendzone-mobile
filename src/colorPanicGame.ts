@@ -179,7 +179,12 @@ export class ColorPanicGame {
     })
   }
 
+  public static isPlayerInArena(playerPos: Vector3): boolean {
+    return playerPos.x >= 7.5 && playerPos.x <= 24.5 && playerPos.z >= 9.5 && playerPos.z <= 24.5
+  }
+
   public static isPlayerOnSafeTile(playerPos: Vector3): boolean {
+    if (!this.isPlayerInArena(playerPos)) return false
     if (playerPos.y < 1.0) return false
 
     for (const tile of this.tiles) {
@@ -194,3 +199,4 @@ export class ColorPanicGame {
     return false
   }
 }
+

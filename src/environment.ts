@@ -148,6 +148,43 @@ export class Environment {
       roughness: 0.4
     })
 
+    // Neon Bounce Trampoline (Jump-Pad) at center of the pit
+    const jumpPad = engine.addEntity()
+    Transform.create(jumpPad, {
+      position: Vector3.create(16, 0.32, 17),
+      scale: Vector3.create(4.5, 0.15, 4.5)
+    })
+    MeshRenderer.setBox(jumpPad)
+    MeshCollider.setBox(jumpPad)
+    Material.setPbrMaterial(jumpPad, {
+      albedoColor: Color4.fromHexString('#00f0ff'),
+      emissiveColor: Color4.fromHexString('#00f0ff'),
+      emissiveIntensity: 1.8,
+      metallic: 0.2,
+      roughness: 0.3
+    })
+
+    pointerEventsSystem.onPointerDown(
+      {
+        entity: jumpPad,
+        opts: {
+          button: InputAction.IA_POINTER,
+          hoverText: '🚀 Launch back to Arena!'
+        }
+      },
+      () => {
+        try {
+          movePlayerTo({
+            newRelativePosition: Vector3.create(16, 1.8, 9.5),
+            cameraTarget: Vector3.create(16, 2.0, 17.0)
+          })
+        } catch (_) {}
+        AudioManager.playRoundStart()
+        HapticManager.success()
+      }
+    )
+
+
     // Arena 4 Corner Cyber Pillars
     const pillarPositions = [
       Vector3.create(9, 3.5, 10),
@@ -268,6 +305,21 @@ export class Environment {
     Billboard.create(archSign, {
       billboardMode: BillboardMode.BM_Y
     })
+
+    // Wardrobe Mannequin Display Stage (Lounge Left Podium)
+    const wardrobePodium = engine.addEntity()
+    Transform.create(wardrobePodium, {
+      position: Vector3.create(8.5, 0.45, 6.2),
+      scale: Vector3.create(2.2, 0.2, 2.2)
+    })
+    MeshRenderer.setCylinder(wardrobePodium)
+    MeshCollider.setCylinder(wardrobePodium)
+    Material.setPbrMaterial(wardrobePodium, {
+      albedoColor: Color4.fromHexString('#ff00aa'),
+      emissiveColor: Color4.fromHexString('#ff00aa'),
+      emissiveIntensity: 1.2
+    })
+
 
     // Sofas (Dark Purple velvet with interactive seating)
     const sofaPositions = [

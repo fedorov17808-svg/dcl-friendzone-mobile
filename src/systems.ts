@@ -18,21 +18,40 @@ export function gameLoopSystem(dt: number) {
 
   // Safety net: Auto-rescue player if they ever fall below the map floor
   const playerTransform = Transform.getOrNull(engine.PlayerEntity)
-  if (playerTransform && playerTransform.position.y < -0.5) {
+  if (playerTransform) {
+    const pos = playerTransform.position
     const now = Date.now()
-    if (now - lastTeleportTime > 1500) {
-      lastTeleportTime = now
-      try {
-        movePlayerTo({
-          newRelativePosition: Vector3.create(16, 1.5, 4.0),
-          cameraTarget: Vector3.create(16, 2.0, 16.0)
-        })
-      } catch (e) {
-        console.log('Safety rescue: ', e)
+
+    // 1. Automatic Trampoline Launch in Bounce Pit (Step on Jump Pad)
+    if (pos.y < 0.8 && Math.abs(pos.x - 16) < 2.3 && Math.abs(pos.z - 17) < 2.3) {
+      if (now - lastTeleportTime > 1200) {
+        lastTeleportTime = now
+        try {
+          movePlayerTo({
+            newRelativePosition: Vector3.create(16, 1.8, 9.5),
+            cameraTarget: Vector3.create(16, 2.0, 17.0)
+          })
+        } catch (_) {}
+      }
+    }
+
+    // 2. Safety Net for falling below map bounds
+    if (pos.y < -0.5) {
+      if (now - lastTeleportTime > 1500) {
+        lastTeleportTime = now
+        try {
+          movePlayerTo({
+            newRelativePosition: Vector3.create(16, 1.5, 4.0),
+            cameraTarget: Vector3.create(16, 2.0, 16.0)
+          })
+        } catch (e) {
+          console.log('Safety rescue: ', e)
+        }
       }
     }
   }
 }
+
 
 /**
  * Visual effects animation system (floating heart pulse, disco equalizer, photo flash fade)

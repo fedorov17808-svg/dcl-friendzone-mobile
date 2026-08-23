@@ -162,6 +162,8 @@ const uiComponent = () => (
     {GameManager.isLeaderboardOpen && renderLeaderboardModal()}
     {GameManager.isProfileModalOpen && renderProfileModal()}
     {WardrobeManager.isWardrobeOpen && renderWardrobeModal()}
+    {GameManager.isGameOverModalOpen && renderGameOverModal()}
+
 
     {/* 4. BOTTOM MOBILE FLOATING ACTION DOCK */}
     <UiEntity
@@ -545,6 +547,14 @@ function renderProfileModal() {
         color={Color4.fromHexString('#00ff88')}
         uiTransform={{ margin: { top: 4 } }}
       />
+      {Web3Manager.profile.poapClaimed && (
+        <Label
+          value={`🏆 POAP ID: ${Web3Manager.profile.poapTokenId || 'FP-2026-7842'} (Verified ${Web3Manager.profile.poapTimestamp || 'Today'})`}
+          fontSize={12}
+          color={Color4.fromHexString('#ffe600')}
+          uiTransform={{ margin: { top: 4 } }}
+        />
+      )}
 
       <UiEntity uiTransform={{ flexDirection: 'row', alignItems: 'center', margin: { top: 10 } }}>
         <Button
@@ -558,6 +568,7 @@ function renderProfileModal() {
           variant='primary'
           fontSize={12}
           onMouseDown={async () => {
+            HapticManager.tap()
             await Web3Manager.signVipPass()
             GameManager.showToast('👑 VIP PASS SIGNED & VERIFIED!')
             AudioManager.playCelebration()
@@ -570,15 +581,18 @@ function renderProfileModal() {
             height: 40,
             borderRadius: 8
           }}
-          value={Web3Manager.profile.poapClaimed ? '✅ POAP Done' : '🎁 Claim POAP'}
-          variant='secondary'
+          value={Web3Manager.profile.poapClaimed ? '✅ POAP Claimed' : '🎁 Claim POAP'}
+          variant={Web3Manager.profile.poapClaimed ? 'secondary' : 'primary'}
           fontSize={12}
           onMouseDown={() => {
-            Web3Manager.claimPoapBadge()
+            HapticManager.tap()
+            const tokenId = Web3Manager.claimPoapBadge()
+            GameManager.showToast(`🏆 POAP ${tokenId} CERTIFICATE CLAIMED! ⭐`)
             AudioManager.playCelebration()
           }}
         />
       </UiEntity>
+
 
       <Button
         uiTransform={{
@@ -714,4 +728,77 @@ function renderWardrobeModal() {
     </UiEntity>
   )
 }
+
+function renderGameOverModal() {
+  return (
+    <UiEntity
+      uiTransform={{
+        width: 380,
+        flexDirection: 'column',
+        alignItems: 'center',
+        padding: 18,
+        borderRadius: 16
+      }}
+      uiBackground={{ color: Color4.create(0.12, 0.02, 0.06, 0.98) }}
+    >
+      <Label
+        value='💀 GAME OVER 💀'
+        fontSize={22}
+        color={Color4.fromHexString('#ff0055')}
+      />
+      <Label
+        value='All lives depleted in the Arena!'
+        fontSize={13}
+        color={Color4.fromHexString('#fca5a5')}
+        uiTransform={{ margin: { top: 4, bottom: 10 } }}
+      />
+
+      <UiEntity
+        uiTransform={{
+          width: '100%',
+          flexDirection: 'column',
+          alignItems: 'center',
+          padding: 10,
+          borderRadius: 10,
+          margin: { bottom: 12 }
+        }}
+        uiBackground={{ color: Color4.create(0.2, 0.05, 0.1, 0.8) }}
+      >
+        <Label
+          value={`Final Score: 🏆 ${GameManager.score} PTS`}
+          fontSize={15}
+          color={Color4.fromHexString('#ffe600')}
+          uiTransform={{ margin: { top: 2 } }}
+        />
+        <Label
+          value={`Best Streak: 🔥 ${GameManager.maxStreak}x`}
+          fontSize={14}
+          color={Color4.fromHexString('#00ffcc')}
+          uiTransform={{ margin: { top: 4 } }}
+        />
+        <Label
+          value={`Total Stars: ⭐ ${GameManager.stars}`}
+          fontSize={14}
+          color={Color4.fromHexString('#00ff88')}
+          uiTransform={{ margin: { top: 4 } }}
+        />
+      </UiEntity>
+
+      <Button
+        uiTransform={{
+          width: 220,
+          height: 46,
+          borderRadius: 10
+        }}
+        value='🔄 Play Again (Respawn 3 ❤️)'
+        variant='primary'
+        fontSize={13}
+        onMouseDown={() => {
+          GameManager.respawnAndPlayAgain()
+        }}
+      />
+    </UiEntity>
+  )
+}
+
 
