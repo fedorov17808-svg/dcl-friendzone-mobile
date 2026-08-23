@@ -6,6 +6,8 @@ import { HotPotatoGame } from './hotPotatoGame'
 import { AudioManager } from './audio'
 import { Web3Manager } from './web3Manager'
 import { WardrobeManager, CHARACTER_PRESETS } from './wardrobeManager'
+import { HapticManager } from './haptics'
+
 
 export function setupUi() {
   ReactEcsRenderer.setUiRenderer(uiComponent)
@@ -176,7 +178,10 @@ const uiComponent = () => (
           value='⚡ Arena'
           variant='secondary'
           fontSize={12}
-          onMouseDown={() => GameManager.teleportToArena()}
+          onMouseDown={() => {
+            HapticManager.tap()
+            GameManager.teleportToArena()
+          }}
         />
         <Button
           uiTransform={{
@@ -188,7 +193,10 @@ const uiComponent = () => (
           value='💖 Lounge'
           variant='secondary'
           fontSize={12}
-          onMouseDown={() => GameManager.teleportToLounge()}
+          onMouseDown={() => {
+            HapticManager.tap()
+            GameManager.teleportToLounge()
+          }}
         />
         <Button
           uiTransform={{
@@ -201,6 +209,7 @@ const uiComponent = () => (
           variant='secondary'
           fontSize={12}
           onMouseDown={() => {
+            HapticManager.tap()
             WardrobeManager.isWardrobeOpen = !WardrobeManager.isWardrobeOpen
             GameManager.isHelpModalOpen = false
             GameManager.isLeaderboardOpen = false
@@ -218,7 +227,10 @@ const uiComponent = () => (
           value='📸 Photo'
           variant='secondary'
           fontSize={12}
-          onMouseDown={() => GameManager.snapPhoto()}
+          onMouseDown={() => {
+            HapticManager.tap()
+            GameManager.snapPhoto()
+          }}
         />
         <Button
           uiTransform={{
@@ -231,6 +243,7 @@ const uiComponent = () => (
           variant='secondary'
           fontSize={12}
           onMouseDown={() => {
+            HapticManager.tap()
             GameManager.isLeaderboardOpen = !GameManager.isLeaderboardOpen
             GameManager.isHelpModalOpen = false
             GameManager.isProfileModalOpen = false
@@ -238,6 +251,7 @@ const uiComponent = () => (
             AudioManager.playClick()
           }}
         />
+
       </UiEntity>
 
       {/* Lower Row: Games & Interactions */}

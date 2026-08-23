@@ -10,6 +10,8 @@ import { AudioManager } from './audio'
 import { Environment } from './environment'
 import { SyncedGameClock, SyncedGameState, SyncedRoundPhase } from './syncClock'
 import { Web3Manager } from './web3Manager'
+import { HapticManager } from './haptics'
+
 
 export type LeaderboardEntry = {
   name: string
@@ -143,6 +145,7 @@ export class GameManager {
       this.stars += 25
       this.streak += 1
       AudioManager.playSuccess()
+      HapticManager.success()
       this.showToast(`🔥 STREAK ${this.streak}x! +${addedScore} PTS & +25 STARS! ⭐`)
       Environment.updateJumbotron(`🎉 ROUND SURVIVED! 🎉\n+${addedScore} PTS | STREAK: ${this.streak}`, Color4.fromHexString('#00ff88'))
       this.updateLeaderboardEntry()
@@ -150,6 +153,7 @@ export class GameManager {
       this.lives = Math.max(0, this.lives - 1)
       this.streak = 0
       AudioManager.playDrop()
+      HapticManager.drop()
       this.showToast(`💥 FELL! ${this.lives} ❤️ LIVES REMAINING`)
       Environment.updateJumbotron(`💥 FELL TO BOUNCE PIT!\n${this.lives} LIVES REMAINING`, Color4.fromHexString('#ff3366'))
     }
@@ -157,11 +161,13 @@ export class GameManager {
 
   public static snapPhoto() {
     AudioManager.playShutter()
+    HapticManager.success()
     Environment.triggerPhotoFlash()
     this.stars += 20
     this.showToast('📸 PHOTO CAPTURED! +20 FRIENDSHIP STARS! ⭐')
     this.updateLeaderboardEntry()
   }
+
 
   public static startIcebreakerQuiz() {
     IcebreakerGame.startQuestion()

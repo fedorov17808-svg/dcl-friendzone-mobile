@@ -7,9 +7,15 @@ import {
   Material,
   TextShape,
   Billboard,
-  BillboardMode
+  BillboardMode,
+  pointerEventsSystem,
+  InputAction
 } from '@dcl/sdk/ecs'
 import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
+import { movePlayerTo } from '~system/RestrictedActions'
+import { HapticManager } from './haptics'
+import { AudioManager } from './audio'
+
 
 export class Environment {
   public static arenaScreenEntity: Entity
@@ -263,7 +269,7 @@ export class Environment {
       billboardMode: BillboardMode.BM_Y
     })
 
-    // Sofas (Dark Purple velvet with subtle rim)
+    // Sofas (Dark Purple velvet with interactive seating)
     const sofaPositions = [
       { pos: Vector3.create(9.5, 0.9, 4), rot: 90 },
       { pos: Vector3.create(22.5, 0.9, 4), rot: -90 }
@@ -284,7 +290,27 @@ export class Environment {
         emissiveIntensity: 0.1,
         roughness: 0.8
       })
+
+      pointerEventsSystem.onPointerDown(
+        {
+          entity: sofa,
+          opts: {
+            button: InputAction.IA_POINTER,
+            hoverText: '🛋️ Relax on Velvet Sofa (+15 Stars)'
+          }
+        },
+        () => {
+          try {
+            movePlayerTo({
+              newRelativePosition: Vector3.create(s.pos.x, 1.2, s.pos.z)
+            })
+          } catch (_) {}
+          AudioManager.playCelebration()
+          HapticManager.success()
+        }
+      )
     })
+
 
     // Bar Counter
     const bar = engine.addEntity()

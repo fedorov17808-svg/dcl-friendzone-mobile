@@ -10,6 +10,7 @@ export type CharacterPreset = {
   title: string
   avatarEmoji: string
   wearables: string[]
+  emotes?: string[]
   skinColor: Color3
   hairColor: Color3
   eyeColor: Color3
@@ -26,6 +27,7 @@ export const CHARACTER_PRESETS: CharacterPreset[] = [
     skinColor: Color3.create(0.7, 0.55, 0.45),
     hairColor: Color3.create(0.1, 0.1, 0.1),
     eyeColor: Color3.create(0.2, 0.6, 1.0),
+    emotes: ['dance', 'fistpump', 'wave'],
     wearables: [
       'urn:decentraland:off-chain:base-avatars:m_eyes_00',
       'urn:decentraland:off-chain:base-avatars:m_eyebrows_00',
@@ -46,6 +48,7 @@ export const CHARACTER_PRESETS: CharacterPreset[] = [
     skinColor: Color3.create(0.55, 0.38, 0.28),
     hairColor: Color3.create(0.9, 0.2, 0.5),
     eyeColor: Color3.create(0.1, 0.9, 0.8),
+    emotes: ['dance', 'clap', 'money'],
     wearables: [
       'urn:decentraland:off-chain:base-avatars:m_eyes_00',
       'urn:decentraland:off-chain:base-avatars:m_eyebrows_00',
@@ -66,6 +69,7 @@ export const CHARACTER_PRESETS: CharacterPreset[] = [
     skinColor: Color3.create(0.75, 0.6, 0.5),
     hairColor: Color3.create(0.0, 0.8, 0.9),
     eyeColor: Color3.create(0.9, 0.2, 0.7),
+    emotes: ['dance', 'wave', 'fistpump'],
     wearables: [
       'urn:decentraland:off-chain:base-avatars:f_eyes_00',
       'urn:decentraland:off-chain:base-avatars:f_eyebrows_00',
@@ -86,6 +90,7 @@ export const CHARACTER_PRESETS: CharacterPreset[] = [
     skinColor: Color3.create(0.85, 0.7, 0.6),
     hairColor: Color3.create(0.8, 0.1, 0.4),
     eyeColor: Color3.create(0.3, 0.9, 0.4),
+    emotes: ['dance', 'clap', 'wave'],
     wearables: [
       'urn:decentraland:off-chain:base-avatars:f_eyes_00',
       'urn:decentraland:off-chain:base-avatars:f_eyebrows_00',
@@ -130,8 +135,9 @@ export class WardrobeManager {
       hairColor: preset.hairColor,
       eyeColor: preset.eyeColor,
       wearables: preset.wearables,
-      emotes: []
+      emotes: preset.emotes || ['dance', 'wave']
     })
   }
 }
+
 
