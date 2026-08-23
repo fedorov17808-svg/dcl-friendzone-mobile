@@ -89,26 +89,67 @@ npm run start -- -p 8001 --mobile
 
 ```
 dcl-friendzone-mobile/
+├── contracts/
+│   └── FriendzoneBadge.sol     # ERC-721 + EIP-712 cryptographic signature minting (Polygon)
+├── scripts/
+│   ├── deploy_contract.js      # Polygon Amoy & Mainnet deployment script
+│   └── generate_sounds.js      # 10 Synthesized PCM sound assets (.mp3) + BGM Synthwave loop
 ├── src/
-│   ├── index.ts               # Main scene entrypoint & system orchestration
-│   ├── syncClock.ts           # Mulberry32 PRNG & Epoch-based global clock sync
-│   ├── gameState.ts           # Game state machine, live leaderboard, toasts & scoring
-│   ├── colorPanicGame.ts      # 4x4 dynamic tile grid & deterministic drop engine
-│   ├── friendOMeter.ts        # 2-Player proximity scanner & AI Holo-Buddy companion
-│   ├── icebreakerGame.ts      # Interactive Duo Dilemma quiz with 3D floor zones
-│   ├── web3Manager.ts         # UserIdentity wallet integration & POAP claim
-│   ├── hotPotatoGame.ts       # Proximity-based heart tag mini-game
-│   ├── environment.ts         # 3D modular arena, Jumbotron, DJ Booth, Equalizer & Photobooth
-│   ├── audio.ts               # Spatial & UI audio feedback manager
-│   ├── systems.ts             # ECS animation loops (equalizer bars, flash decay, safety rescue)
-│   ├── ui.tsx                 # Mobile-first React-ECS HUD, toasts, modals & touch controls
-│   └── types.ts               # Color palettes, game modes & data interfaces
-├── scene.json                 # 2x2 parcel scene configuration & spawn points
+│   ├── index.ts                # Main scene entrypoint & ECS system orchestration
+│   ├── syncClock.ts            # Mulberry32 PRNG & Epoch-based global clock sync
+│   ├── gameState.ts            # State machine, scoring, game over & respawn modal
+│   ├── storage.ts              # Persistent StorageManager for stars, scores, POAP & skins
+│   ├── leaderboardApi.ts       # Global Leaderboard REST API bridge with offline caching
+│   ├── colorPanicGame.ts       # 4x4 dynamic tile grid & arena spectator boundaries
+│   ├── friendOMeter.ts         # 2-Player proximity scanner & AI Holo-Buddy companion
+│   ├── icebreakerGame.ts       # Interactive Duo Dilemma quiz with 3D floor zones
+│   ├── wardrobeManager.ts      # 3D Avatar presets, DCL emotes & Lounge mannequin stage
+│   ├── web3Manager.ts          # EthereumController signMessage, eth_getBalance & POAP ID
+│   ├── hotPotatoGame.ts        # Synced heart tag mini-game with critical pulse
+│   ├── confetti.ts             # 3D Celebration fireworks particle system with gravity
+│   ├── haptics.ts              # Cross-platform Mobile touch vibration controller
+│   ├── environment.ts          # 3D arena, Jump-Pad trampoline, Jumbotron, DJ Booth & Lounge
+│   ├── audio.ts                # Spatial DJ Synthwave BGM & 9 UI SFX sound sources
+│   ├── systems.ts              # ECS animation loops, auto trampoline launch & safety net
+│   ├── ui.tsx                  # Mobile 4x4 touch dock, toasts, modals & HUD
+│   ├── types.ts                # Color palettes, game modes & data interfaces
+│   └── utils.ts                # Math & formatting helpers
+├── tests/
+│   ├── syncClock.test.js       # PRNG & Epoch clock mathematical determinism tests
+│   ├── gameLogic.test.js       # Scoring, spectator safety, game over & POAP tests
+│   ├── storage.test.js         # Persistent storage lifecycle & state merge tests
+│   └── contracts.test.js       # ERC-721 EIP-712 payload & leaderboard sync tests
+├── .github/workflows/
+│   └── ci.yml                  # Automated CI testing & building on every push
+├── scene.json                  # 2x2 parcel (32x32m) scene configuration & spawn points
 └── package.json
 ```
 
 ---
 
+## 🧪 Automated Unit Test Suite (14/14 Passing)
+
+```bash
+npm test
+```
+- ✔ **ERC-721 Contract Cryptographic Mint Payload Formulation**
+- ✔ **Global Leaderboard API - Merge and Sort Logic**
+- ✔ **Web3 Address Truncation Logic**
+- ✔ **Score & Streak Calculation Mechanics**
+- ✔ **Hot Potato Timer & Phase Transitions**
+- ✔ **Arena Boundary Safe Spectator Protection**
+- ✔ **Game Over & Respawn State Transitions**
+- ✔ **POAP Token Certificate ID Generation**
+- ✔ **StorageManager - Default State Initialization**
+- ✔ **StorageManager - Persistent Progress Lifecycle (Save, Merge & Restore)**
+- ✔ **Mulberry32 PRNG - Determinism across identical seeds**
+- ✔ **Mulberry32 PRNG - Uniformity & Bounds [0, 1)**
+- ✔ **SyncedGameClock - 14-Second Round Phase Transitions**
+- ✔ **Color Grid Generator - Guaranteed Target Color Placement**
+
+---
+
 ## 📜 License
 Open Source — Apache 2.0 / MIT.
+
 

@@ -13,8 +13,8 @@ import { Web3Manager } from './web3Manager'
 import { WardrobeManager } from './wardrobeManager'
 import { HapticManager } from './haptics'
 import { ConfettiManager } from './confetti'
-
-
+import { StorageManager } from './storage'
+import { LeaderboardApi } from './leaderboardApi'
 
 
 export type LeaderboardEntry = {
@@ -55,17 +55,43 @@ export class GameManager {
     { name: 'DCL_Explorer_1', score: 940, stars: 190, badge: '🌟 Party Star' }
   ]
 
-  public static init() {
+  public static async init() {
     ColorPanicGame.init()
     FriendOMeter.init()
     HotPotatoGame.init()
     IcebreakerGame.init()
-    Web3Manager.init()
+    await Web3Manager.init()
     WardrobeManager.init()
 
+    // Restore persistent progress from local storage
+    const saved = StorageManager.loadProgress()
+    this.stars = saved.stars
+    this.maxStreak = saved.maxStreak
+    if (saved.selectedPresetId) {
+      WardrobeManager.selectCharacter(saved.selectedPresetId)
+    }
+    if (saved.poapClaimed) {
+      Web3Manager.profile.poapClaimed = true
+      Web3Manager.profile.poapTokenId = saved.poapTokenId
+      Web3Manager.profile.poapTimestamp = saved.poapTimestamp
+    }
+    if (saved.vipSignature) {
+      Web3Manager.profile.signature = saved.vipSignature
+      Web3Manager.profile.isVip = true
+    }
+
+    // Fetch and merge global leaderboard asynchronously
+    try {
+      const globalList = await LeaderboardApi.fetchGlobalLeaderboard()
+      if (globalList && globalList.length > 0) {
+        this.leaderboard = globalList
+      }
+    } catch (_) {}
+
     this.currentBannerText = 'SYNCED MULTIPLAYER ARENA: ACTIVE'
-    this.showToast('🎮 WELCOME TO FRIENDZONE PARTY ROYALE!')
+    this.showToast(`🎮 WELCOME BACK! RESTORED ⭐ ${this.stars} STARS!`)
   }
+
 
 
   public static showToast(message: string, duration: number = 3.5) {
@@ -242,7 +268,23 @@ export class GameManager {
 
     // Sort descending by score
     this.leaderboard.sort((a, b) => b.score - a.score)
+
+    // Persist to local storage
+    StorageManager.saveProgress({
+      stars: this.stars,
+      highScore: Math.max(this.score, StorageManager.loadProgress().highScore),
+      maxStreak: this.maxStreak,
+      poapClaimed: Web3Manager.profile.poapClaimed,
+      poapTokenId: Web3Manager.profile.poapTokenId,
+      poapTimestamp: Web3Manager.profile.poapTimestamp,
+      vipSignature: Web3Manager.profile.signature,
+      selectedPresetId: WardrobeManager.selectedPreset.id
+    })
+
+    // Submit to global leaderboard API in background
+    LeaderboardApi.submitScore(entry).catch(() => {})
   }
+
 
   private static updatePlayerCount() {
     let count = 1

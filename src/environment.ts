@@ -25,6 +25,8 @@ export class Environment {
   public static laserBeamEntity: Entity | null = null
   public static djEqualizerBars: Entity[] = []
   public static vipGateEntity: Entity | null = null
+  public static floatingHoloEntity: Entity | null = null
+
 
   public static init() {
     // 1. Ultra-Solid Base Ground (2m thick to prevent ANY clipping through floor)
@@ -319,6 +321,23 @@ export class Environment {
       emissiveColor: Color4.fromHexString('#ff00aa'),
       emissiveIntensity: 1.2
     })
+
+    // Floating Neon Hologram Crystal above Lounge Arch
+    this.floatingHoloEntity = engine.addEntity()
+    Transform.create(this.floatingHoloEntity, {
+      position: Vector3.create(16, 6.2, 7.8),
+      scale: Vector3.create(0.7, 0.7, 0.7),
+      rotation: Quaternion.fromEulerDegrees(45, 45, 0)
+    })
+    MeshRenderer.setBox(this.floatingHoloEntity)
+    Material.setPbrMaterial(this.floatingHoloEntity, {
+      albedoColor: Color4.fromHexString('#ff00d4'),
+      emissiveColor: Color4.fromHexString('#ff00d4'),
+      emissiveIntensity: 2.4,
+      metallic: 0.9,
+      roughness: 0.1
+    })
+
 
 
     // Sofas (Dark Purple velvet with interactive seating)

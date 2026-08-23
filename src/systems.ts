@@ -93,8 +93,18 @@ export function visualAnimationSystem(dt: number) {
     }
   }
 
-  // 4. Update 3D Celebration Confetti particles
+  // 4. Animate Floating Holographic Crystal (Sinusoidal bobbing & 3D spin)
+  if (Environment.floatingHoloEntity) {
+    const holoT = Transform.getMutableOrNull(Environment.floatingHoloEntity)
+    if (holoT) {
+      holoT.position = Vector3.create(16, 6.2 + Math.sin(totalTime * 2.2) * 0.18, 7.8)
+      holoT.rotation = Quaternion.fromEulerDegrees(45, (totalTime * 60) % 360, (totalTime * 30) % 360)
+    }
+  }
+
+  // 5. Update 3D Celebration Confetti particles
   ConfettiManager.update(dt)
 }
+
 
 
