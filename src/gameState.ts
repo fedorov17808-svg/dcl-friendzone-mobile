@@ -11,6 +11,8 @@ import { Environment } from './environment'
 import { SyncedGameClock, SyncedGameState, SyncedRoundPhase } from './syncClock'
 import { Web3Manager } from './web3Manager'
 import { HapticManager } from './haptics'
+import { ConfettiManager } from './confetti'
+
 
 
 export type LeaderboardEntry = {
@@ -130,6 +132,10 @@ export class GameManager {
       const status = this.roundSurvived ? '🎉 SAFE ON PLATFORM!' : '💥 WATCH OUT BELOW!'
       this.currentBannerText = `${status} (Next round in ${secondsLeft}s)`
     } else if (syncedState.phase === SyncedRoundPhase.CELEBRATION) {
+      if (this.lastEvaluatedEpoch !== syncedState.epoch + 99999) {
+        this.lastEvaluatedEpoch = syncedState.epoch + 99999
+        ConfettiManager.burst(Vector3.create(16, 5, 17))
+      }
       this.currentBannerText = `✨ ROUND ${this.round} COMPLETE! PREPARING NEXT ROUND...`
       Environment.updateJumbotron(`✨ ROUND COMPLETE! ✨\nPREPARING ROUND ${((this.round) % 5) + 1}`, Color4.fromHexString('#00f0ff'))
     }
@@ -146,6 +152,7 @@ export class GameManager {
       this.streak += 1
       AudioManager.playSuccess()
       HapticManager.success()
+      ConfettiManager.burst(Vector3.create(playerPos.x, playerPos.y + 2, playerPos.z))
       this.showToast(`🔥 STREAK ${this.streak}x! +${addedScore} PTS & +25 STARS! ⭐`)
       Environment.updateJumbotron(`🎉 ROUND SURVIVED! 🎉\n+${addedScore} PTS | STREAK: ${this.streak}`, Color4.fromHexString('#00ff88'))
       this.updateLeaderboardEntry()
@@ -163,10 +170,12 @@ export class GameManager {
     AudioManager.playShutter()
     HapticManager.success()
     Environment.triggerPhotoFlash()
+    ConfettiManager.burst(Vector3.create(16, 3, 2))
     this.stars += 20
     this.showToast('📸 PHOTO CAPTURED! +20 FRIENDSHIP STARS! ⭐')
     this.updateLeaderboardEntry()
   }
+
 
 
   public static startIcebreakerQuiz() {

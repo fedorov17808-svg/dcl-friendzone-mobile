@@ -75,6 +75,22 @@ const uiComponent = () => (
           />
           <Button
             uiTransform={{
+              width: 75,
+              height: 28,
+              margin: { right: 6 },
+              borderRadius: 6
+            }}
+            value={AudioManager.isMusicPlaying ? '🎵 ON' : '🔇 OFF'}
+            variant={AudioManager.isMusicPlaying ? 'primary' : 'secondary'}
+            fontSize={11}
+            onMouseDown={() => {
+              HapticManager.tap()
+              const isPlaying = AudioManager.toggleMusic()
+              GameManager.showToast(isPlaying ? '🎵 DJ MUSIC: RESUMED' : '🔇 DJ MUSIC: MUTED')
+            }}
+          />
+          <Button
+            uiTransform={{
               width: 105,
               height: 28,
               borderRadius: 6
@@ -83,6 +99,7 @@ const uiComponent = () => (
             variant='secondary'
             fontSize={11}
             onMouseDown={() => {
+              HapticManager.tap()
               GameManager.isProfileModalOpen = !GameManager.isProfileModalOpen
               GameManager.isHelpModalOpen = false
               GameManager.isLeaderboardOpen = false
@@ -90,6 +107,7 @@ const uiComponent = () => (
             }}
           />
         </UiEntity>
+
       </UiEntity>
 
       {/* Main Banner / Synchronized Instruction Box */}

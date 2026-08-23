@@ -4,6 +4,8 @@ import { movePlayerTo } from '~system/RestrictedActions'
 import { GameManager } from './gameState'
 import { FriendOMeter } from './friendOMeter'
 import { Environment } from './environment'
+import { ConfettiManager } from './confetti'
+
 
 let totalTime = 0
 let lastTeleportTime = 0
@@ -71,5 +73,9 @@ export function visualAnimationSystem(dt: number) {
       })
     }
   }
+
+  // 4. Update 3D Celebration Confetti particles
+  ConfettiManager.update(dt)
 }
+
 

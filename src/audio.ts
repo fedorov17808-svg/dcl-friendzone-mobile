@@ -3,6 +3,8 @@ import { Vector3 } from '@dcl/sdk/math'
 
 export class AudioManager {
   private static soundEntity: Entity | null = null
+  private static bgMusicEntity: Entity | null = null
+  public static isMusicPlaying: boolean = true
 
   public static init() {
     if (!AudioManager.soundEntity) {
@@ -11,6 +13,41 @@ export class AudioManager {
         position: Vector3.create(16, 5, 16)
       })
     }
+
+    if (!AudioManager.bgMusicEntity) {
+      AudioManager.bgMusicEntity = engine.addEntity()
+      Transform.create(AudioManager.bgMusicEntity, {
+        position: Vector3.create(16, 4, 29) // Centered on DJ Stage
+      })
+      AudioManager.startBackgroundMusic()
+    }
+  }
+
+  public static startBackgroundMusic() {
+    if (!AudioManager.bgMusicEntity) return
+    try {
+      AudioSource.createOrReplace(AudioManager.bgMusicEntity, {
+        audioClipUrl: 'assets/sounds/bg_music.mp3',
+        playing: AudioManager.isMusicPlaying,
+        loop: true,
+        volume: 0.55
+      })
+    } catch (e) {
+      console.log('Background music init notice: ', e)
+    }
+  }
+
+  public static toggleMusic(): boolean {
+    AudioManager.isMusicPlaying = !AudioManager.isMusicPlaying
+    if (AudioManager.bgMusicEntity) {
+      const audioSource = AudioSource.getMutableOrNull(AudioManager.bgMusicEntity)
+      if (audioSource) {
+        audioSource.playing = AudioManager.isMusicPlaying
+      } else {
+        AudioManager.startBackgroundMusic()
+      }
+    }
+    return AudioManager.isMusicPlaying
   }
 
   public static playCountdown() {
@@ -67,3 +104,4 @@ export class AudioManager {
     }
   }
 }
+
