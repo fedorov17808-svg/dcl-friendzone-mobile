@@ -3,7 +3,8 @@
 [![Decentraland SDK7](https://img.shields.io/badge/Decentraland-SDK7-ff2d55.svg)](https://docs.decentraland.org/)
 [![Platform](https://img.shields.io/badge/Platform-Mobile%20First-00f0ff.svg)](https://decentraland.org)
 [![Buildathon](https://img.shields.io/badge/Hackathon-Friendzone%20Mobile%20Buildathon-ffe600.svg)](https://dorahacks.io/hackathon/friendzone)
-[![Multiplayer](https://img.shields.io/badge/Sync-Epoch%20PRNG%20Deterministic-00ff88.svg)](https://github.com/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-black.svg?logo=github)](https://github.com/fedorov17808-svg/dcl-friendzone-mobile)
+
 
 > **Submission for Decentraland Friendzone Mobile Buildathon (DoraHacks)**  
 > *A high-octane, mobile-first social micro-game arena & friend hangout hub built with Decentraland SDK 7 (TypeScript & React-ECS) featuring serverless deterministic multiplayer synchronization, real 2-player compatibility scanner with AI companion mode, duo icebreaker quizzes, and Web3 identity integration.*
